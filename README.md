@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/limheioemdhhaccglmbckadpkmnnkoab"><img src="repo-assets\badge-chrome.svg" alt="Download from the Chrome Web Store" height="40"></a>
-  <a href="https://addons.mozilla.org/firefox/addon/md3-new-tab/"><img src="repo-assets\badge-firefox.svg" alt="Download from the Firefox Add-ons" height="40"></a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/md3-expressive-new-tab/"><img src="repo-assets\badge-firefox.svg" alt="Download from the Firefox Add-ons" height="40"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/md3-material-design-3-ne/jpdkkcflngfgknbgfdcaffnblbafkjgh"><img src="repo-assets\badge-edge.svg" alt="Download from the Edge Add-ons" height="40"></a>
   <a href="https://github.com/snw-mint/md3-new-tab/releases"><img src="repo-assets\badge-github.svg" alt="Download from GitHub Releases" height="40"></a>
 </p>
