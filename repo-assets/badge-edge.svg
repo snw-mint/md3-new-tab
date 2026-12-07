@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="40" viewBox="0 0 148 40" fill="none" role="img" aria-label="Download from the Edge Add-ons">
+  <path d="M8 0H140A8 8 0 0 1 148 8V32A8 8 0 0 1 140 40H8A8 8 0 0 1 0 32V8A8 8 0 0 1 8 0Z" fill="#6750A3"/>
+  <g transform="translate(15 11) scale(0.75)">
+    <path fill="#FFFFFF" d="M2.3 12.5C2.1 6.8 6.6 2.2 12.3 2.2C17.8 2.2 21.8 6.1 21.8 10.9C21.8 13.9 19.6 15.9 16.6 15.9C15.1 15.9 13.9 15.3 13.4 14.6C15 14.5 16.1 13.4 16.1 11.9C16.1 9.9 14.5 8.5 12.2 8.5C9.6 8.5 7.8 10.5 7.8 13.2C7.8 16.5 10.6 19 14.6 19C16.7 19 18.6 18.3 20 17.3C18.4 20.1 15.4 21.8 12 21.8C6.5 21.8 2.4 17.7 2.3 12.5Z"/>
+  </g>
+  <text x="41" y="24.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="0.01em">Edge Add-ons</text>
+</svg>

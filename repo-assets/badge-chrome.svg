@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="40" viewBox="0 0 178 40" fill="none" role="img" aria-label="Download from the Chrome Web Store">
+  <path d="M20 0H170A8 8 0 0 1 178 8V32A8 8 0 0 1 170 40H20A20 20 0 0 1 0 20V20A20 20 0 0 1 20 0Z" fill="#6750A3"/>
+  <g transform="translate(18 11) scale(0.75)">
+    <defs>
+      <mask id="chrome-cm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <rect width="24" height="24" fill="#000"/>
+        <circle cx="12" cy="12" r="10" fill="#fff"/>
+        <circle cx="12" cy="12" r="4.9" fill="#000"/>
+        <line x1="12" y1="7.1" x2="23" y2="7.1" stroke="#000" stroke-width="1.45"/>
+        <line x1="16.24" y1="14.45" x2="10.74" y2="23.98" stroke="#000" stroke-width="1.45"/>
+        <line x1="7.76" y1="14.45" x2="2.26" y2="4.92" stroke="#000" stroke-width="1.45"/>
+      </mask>
+    </defs>
+    <circle cx="12" cy="12" r="10" fill="#FFFFFF" mask="url(#chrome-cm)"/>
+    <circle cx="12" cy="12" r="3.45" fill="#FFFFFF"/>
+  </g>
+  <text x="44" y="24.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="0.01em">Chrome Web Store</text>
+</svg>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/assets/icon-128.png" width="70" alt="MD3: Material Design 3 New Tab Logo" />
+  <img src="repo-assets\logo.svg" width="100" alt="MD3: Material Design 3 New Tab Logo" />
 </p>
 
 <h1 align="center">MD3: Material Design 3 New Tab</h1>
@@ -18,11 +18,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/snw-mint/md3-new-tab#installation">Add to Browser</a>
-  <a href="https://github.com/snw-mint/md3-new-tab/releases">Installation</a>
-  <a href="https://snw-mint.github.io/md3-new-tab/privacy.html">Privacy</a>
-  <a href=".github/CONTRIBUTING.md">Contributing</a>
-  <a href="_locales/TRANSLATING.md">Help translate</a>
+  <a href="https://chromewebstore.google.com/detail/SEU-ID-AQUI"><img src="repo-assets\badge-chrome.svg" alt="Download from the Chrome Web Store" height="40"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/SEU-ADDON-AQUI/"><img src="repo-assets\badge-firefox.svg" alt="Download from the Firefox Add-ons" height="40"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/SEU-ID-AQUI"><img src="repo-assets\badge-edge.svg" alt="Download from the Edge Add-ons" height="40"></a>
+  <a href="https://github.com/snw-mint/md3-new-tab/releases"><img src="repo-assets\badge-github.svg" alt="Download from GitHub Releases" height="40"></a>
 </p>
 
 ## Why choose MD3: Material Design 3 New Tab?
@@ -39,11 +38,6 @@ More details on the [official website.](https://snw-mint.github.io/md3-new-tab/)
 ## Installation
 
 The easiest option is the official store, with automatic updates.
-
-[![Chrome](https://raw.githubusercontent.com/snw-mint/md3-new-tab/refs/heads/main/repo-assets/download-chrome.png)](https://chromewebstore.google.com/detail/limheioemdhhaccglmbckadpkmnnkoab/)
-[![Firefox](https://raw.githubusercontent.com/snw-mint/md3-new-tab/refs/heads/main/repo-assets/download-firefox.png)](https://addons.mozilla.org/firefox/addon/md3-expressive-new-tab/?)
-[![Edge](https://raw.githubusercontent.com/snw-mint/md3-new-tab/refs/heads/main/repo-assets/download-edge.png)](https://microsoftedge.microsoft.com/addons/detail/jpdkkcflngfgknbgfdcaffnblbafkjgh?)
-[![Github](https://raw.githubusercontent.com/snw-mint/md3-new-tab/refs/heads/main/repo-assets/download-github.png)](https://github.com/snw-mint/md3-new-tab/releases)
 
 > [!NOTE]
 > **Edge Add-ons delay:** Microsoft's manual review takes up to 7 business days, which causes the Edge Add-ons version to lag behind. To get immediate updates and bug fixes, we highly recommend installing the version from the Chrome Web Store (fully compatible with Edge).
