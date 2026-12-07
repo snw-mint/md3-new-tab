@@ -115,8 +115,8 @@ header {
 }
 
 .logo-icon {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   border-radius: 8px;
   object-fit: contain;
   display: block;
@@ -259,6 +259,7 @@ section {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
   }
+
   to {
     transform: translate(-50%, -50%) rotate(360deg);
   }
@@ -446,6 +447,7 @@ section {
 }
 
 @media (max-width: 900px) {
+
   .feature-showcase-item,
   .feature-showcase-item.reverse {
     flex-direction: column-reverse;
@@ -790,6 +792,7 @@ footer {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+
   .footer-brand {
     grid-column: span 2;
   }
@@ -799,26 +802,33 @@ footer {
   .hero-title {
     font-size: 2.5rem;
   }
+
   header {
     flex-direction: column;
     gap: 16px;
   }
+
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
   .footer-brand {
     grid-column: span 1;
   }
+
   .download-card {
     padding: 40px 24px;
     gap: 20px;
   }
+
   .download-card h2 {
     font-size: 1.8rem;
   }
+
   .download-card p {
     font-size: 1rem;
   }
+
   .download-card .btn-download {
     padding: 14px 28px;
     font-size: 0.95rem;
