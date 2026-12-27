@@ -6,7 +6,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 body {
-  transition: padding-right 0.3s cubic-bezier(0.2, 0, 0, 1);
+  transition: padding-right var(--dur-spatial-default) var(--ease-spatial-default);
   overflow: hidden;
   min-height: 100dvh;
   padding-bottom: 4rem;
@@ -21,7 +21,7 @@ body {
 }
 
 .main-header {
-  transition: width 0.3s cubic-bezier(0.2, 0, 0, 1);
+  transition: width var(--dur-spatial-default) var(--ease-spatial-default);
 }
 
 .settings-sidebar {
@@ -32,7 +32,7 @@ body {
   height: 100vh;
   background-color: var(--color-sidebar-bg);
   transform: translateX(100%);
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+  transition: transform var(--dur-spatial-default) var(--ease-spatial-default);
   display: flex;
   flex-direction: column;
   z-index: 1000;
@@ -105,19 +105,19 @@ body {
   &.is-entering {
     visibility: visible;
     z-index: 2;
-    animation: sidebar-enter 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+    animation: sidebar-enter var(--dur-spatial-default) var(--ease-spatial-default) both;
   }
 
   &.is-exiting {
     visibility: visible;
     z-index: 2;
-    animation: sidebar-exit 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+    animation: sidebar-exit var(--dur-spatial-default) var(--ease-spatial-default) both;
   }
 
   &.is-returning {
     visibility: visible;
     z-index: 1;
-    animation: sidebar-return 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+    animation: sidebar-return var(--dur-spatial-default) var(--ease-spatial-default) both;
   }
 }
 
@@ -820,8 +820,8 @@ body {
   display: flex;
   align-items: center;
   transition:
-    background-color 0.2s cubic-bezier(0.2, 0, 0, 1),
-    border-color 0.2s cubic-bezier(0.2, 0, 0, 1);
+    background-color var(--dur-effects-default) var(--ease-effects),
+    border-color var(--dur-effects-default) var(--ease-effects);
 }
 
 .switch-thumb {
@@ -832,10 +832,10 @@ body {
   border-radius: 50%;
   transform: translateX(0.25rem);
   transition:
-    transform 0.2s cubic-bezier(0.2, 0, 0, 1),
-    width 0.2s cubic-bezier(0.2, 0, 0, 1),
-    height 0.2s cubic-bezier(0.2, 0, 0, 1),
-    background-color 0.2s cubic-bezier(0.2, 0, 0, 1);
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast),
+    width var(--dur-spatial-fast) var(--ease-spatial-fast),
+    height var(--dur-spatial-fast) var(--ease-spatial-fast),
+    background-color var(--dur-effects-default) var(--ease-effects);
 }
 
 .md3-switch:hover input:not(:checked)+.switch-track .switch-thumb {

@@ -17,8 +17,8 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease;
+    opacity var(--dur-effects-default) var(--ease-effects),
+    visibility var(--dur-effects-default) var(--ease-effects);
 
   &.active {
     opacity: 1;
@@ -44,8 +44,8 @@
   transform: scale(0.9);
   opacity: 0;
   transition:
-    transform 0.2s cubic-bezier(0.2, 0, 0, 1),
-    opacity 0.2s ease;
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast),
+    opacity var(--dur-effects-default) var(--ease-effects);
 }
 
 .md3-dialog-title {

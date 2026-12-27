@@ -46,6 +46,24 @@
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
   --radius-full: 50rem;
+
+  --ease-spatial-fast: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --ease-spatial-default: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+  --ease-effects: cubic-bezier(0.2, 0, 0, 1);
+
+  --dur-spatial-fast: 350ms;
+  --dur-spatial-default: 500ms;
+  --dur-effects-fast: 150ms;
+  --dur-effects-default: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-spatial-fast: 1ms;
+    --dur-spatial-default: 1ms;
+    --dur-effects-fast: 1ms;
+    --dur-effects-default: 1ms;
+  }
 }
 
 @mixin dark-theme-mapping {

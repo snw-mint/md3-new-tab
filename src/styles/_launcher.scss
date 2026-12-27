@@ -32,9 +32,9 @@
   opacity: 0;
   transform: scale(0.9);
   transition:
-    opacity 0.15s cubic-bezier(0.2, 0, 0, 1),
-    transform 0.25s cubic-bezier(0.2, 0, 0, 1),
-    visibility 0s 0.25s;
+    opacity var(--dur-effects-fast) var(--ease-effects),
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast),
+    visibility 0s var(--dur-effects-fast);
 
   &.active {
     visibility: visible;
@@ -42,8 +42,8 @@
     opacity: 1;
     transform: scale(1);
     transition:
-      opacity 0.2s cubic-bezier(0.2, 0, 0, 1),
-      transform 0.25s cubic-bezier(0.2, 0, 0, 1),
+      opacity var(--dur-effects-default) var(--ease-effects),
+      transform var(--dur-spatial-fast) var(--ease-spatial-fast),
       visibility 0s 0s;
   }
 }
@@ -146,11 +146,17 @@
   gap: 0.5rem;
   padding: 0.6rem;
   text-decoration: none;
-  transition: 0.2s cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    background-color var(--dur-effects-default) var(--ease-effects),
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast);
   justify-self: center;
 
   &:hover {
     background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  }
+
+  &:active {
+    transform: scale(0.96);
   }
 
   .launcher-name {
