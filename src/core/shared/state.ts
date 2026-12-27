@@ -28,6 +28,8 @@ class ReactiveState {
       clockStyle: 'Expressive Clock',
       clockScale: 6,
       weatherEnabled: false,
+      weatherAlertsEnabled: false,
+      weatherDisableAnimations: false,
       tempUnit: 'C',
       weatherCity: '',
       searchEnabled: true,
@@ -55,6 +57,7 @@ class ReactiveState {
       customTabName: '',
       customFavicon: true,
       hideGoogleShortcuts: false,
+      disableAnimations: false,
     };
 
     const validClockStyles = [

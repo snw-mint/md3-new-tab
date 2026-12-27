@@ -9,6 +9,7 @@
 import type { SidebarPageModule } from '../../ui/sidebar-router';
 import { globalState, getWallpaperCache } from '../../shared/state';
 import { applyTranslations, t } from '../../shared/i18n';
+import { syncVideoPlaybackState } from '../../boot/wallpaper-render';
 
 export const template = `<div class="settings-inner-card">
     <div class="settings-back-card">
@@ -81,7 +82,7 @@ export const template = `<div class="settings-inner-card">
         </label>
       </div>
 
-      <div class="md3-checkbox-group" id="advWallpaperColorGroup">
+      <div class="md3-checkbox-group" id="advWallpaperColorGroup" style="margin-bottom: 1.25rem;">
         <label class="md3-checkbox-label">
           <input type="checkbox" id="advWallpaperColorToggle" class="md3-checkbox-input" />
           <span class="md3-checkbox-box">
@@ -89,6 +90,17 @@ export const template = `<div class="settings-inner-card">
             <svg class="checkbox-active" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor"><use href="#icon-checkbox-on" /></svg>
           </span>
           <span class="checkbox-text" data-i18n="colorFromWallpaperLabel">Color from wallpaper</span>
+        </label>
+      </div>
+
+      <div class="md3-checkbox-group">
+        <label class="md3-checkbox-label">
+          <input type="checkbox" id="advDisableAnimationsToggle" class="md3-checkbox-input" />
+          <span class="md3-checkbox-box">
+            <svg class="checkbox-inactive" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor"><use href="#icon-checkbox-off" /></svg>
+            <svg class="checkbox-active" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor"><use href="#icon-checkbox-on" /></svg>
+          </span>
+          <span class="checkbox-text" data-i18n="disableAnimationsLabel">Disable animations</span>
         </label>
       </div>
     </div>
@@ -101,6 +113,7 @@ export function init(container: HTMLElement): void {
   const tabNameInput = container.querySelector<HTMLInputElement>('#advTabNameInput');
   const faviconToggle = container.querySelector<HTMLInputElement>('#advCustomFaviconToggle');
   const hideGoogleShortcutsToggle = container.querySelector<HTMLInputElement>('#advHideGoogleShortcutsToggle');
+  const disableAnimationsToggle = container.querySelector<HTMLInputElement>('#advDisableAnimationsToggle');
   const tabTitle = container.querySelector<HTMLElement>('.tab-title');
   const tabFavicon = container.querySelector<HTMLElement>('.tab-favicon');
 
@@ -133,6 +146,10 @@ export function init(container: HTMLElement): void {
 
     if (hideGoogleShortcutsToggle) {
       hideGoogleShortcutsToggle.checked = !!state.hideGoogleShortcuts;
+    }
+
+    if (disableAnimationsToggle) {
+      disableAnimationsToggle.checked = !!state.disableAnimations;
     }
   };
 
@@ -188,6 +205,14 @@ export function init(container: HTMLElement): void {
     hideGoogleShortcutsToggle.addEventListener('change', (e) => {
       const target = e.target as HTMLInputElement;
       globalState.current.hideGoogleShortcuts = target.checked;
+    });
+  }
+
+  if (disableAnimationsToggle) {
+    disableAnimationsToggle.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      globalState.current.disableAnimations = target.checked;
+      syncVideoPlaybackState();
     });
   }
 

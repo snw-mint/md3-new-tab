@@ -565,8 +565,41 @@
   "weatherCelsius": {
     "message": "Celsius (°C)"
   },
+  "weatherUnitTitle": {
+    "message": "Temperature unit"
+  },
   "weatherFahrenheit": {
     "message": "Fahrenheit (°F)"
+  },
+  "weatherAlertsLabel": {
+    "message": "Weather alerts"
+  },
+  "weatherAnimationsTitle": {
+    "message": "Widget animations"
+  },
+  "weatherDisableAnimationsLabel": {
+    "message": "Disable widget animations"
+  },
+  "disableAnimationsLabel": {
+    "message": "Disable animations"
+  },
+  "alertStormTitle": {
+    "message": "Storm ahead"
+  },
+  "alertStormSummary": {
+    "message": "Next few hours"
+  },
+  "alertWindHighTitle": {
+    "message": "Strong wind"
+  },
+  "alertUvHighTitle": {
+    "message": "High UV"
+  },
+  "alertTempDropTitle": {
+    "message": "Temp drop"
+  },
+  "alertTempRiseTitle": {
+    "message": "Temp rise"
   },
   "shortcutEditTitle": {
     "message": "Edit"

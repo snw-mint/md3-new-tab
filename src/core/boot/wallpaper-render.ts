@@ -43,7 +43,7 @@ function isPlaybackEffectivelyPaused(): boolean {
 }
 
 function shouldPauseVideo(): boolean {
-  return document.hidden || isPlaybackEffectivelyPaused();
+  return document.hidden || globalState.current.disableAnimations || isPlaybackEffectivelyPaused();
 }
 
 export function updateVideoPlaybackControl(): void {

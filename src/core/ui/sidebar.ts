@@ -140,6 +140,15 @@ export function initSidebarRouter(): void {
         init: m.init,
       })),
   });
+  router.register({
+    id: 'weather-advanced',
+    keepAlive: true,
+    load: () =>
+      import('../lazy/pages/weather-advanced').then((m) => ({
+        template: m.template,
+        init: m.init,
+      })),
+  });
   document.getElementById('advancedOptionsBtn')?.addEventListener('click', () => {
     router!.push('appearance-advanced');
   });
@@ -154,5 +163,8 @@ export function initSidebarRouter(): void {
   });
   document.getElementById('advancedSearchOptionsBtn')?.addEventListener('click', () => {
     router!.push('search-advanced');
+  });
+  document.getElementById('advancedWeatherOptionsBtn')?.addEventListener('click', () => {
+    router!.push('weather-advanced');
   });
 }

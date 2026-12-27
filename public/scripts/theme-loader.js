@@ -66,6 +66,10 @@
       root.setAttribute('data-shortcut-shape', settings.shortcutShape);
     }
 
+    if (settings.disableAnimations === true) {
+      root.setAttribute('data-disable-animations', 'true');
+    }
+
     if (settings.wallpaperEnabled === true) {
       var rawOverlay = Number(settings.wallpaperOverlay);
       if (isNaN(rawOverlay)) rawOverlay = 0.3;

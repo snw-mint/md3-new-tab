@@ -45,12 +45,60 @@
   width: 1.5rem;
   height: 1.5rem;
   object-fit: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity var(--dur-effects-fast) var(--ease-effects),
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 }
 
 .weather-text-wrapper {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  transition:
+    opacity var(--dur-effects-fast) var(--ease-effects),
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast);
+}
+
+.weather-widget.is-switching {
+  .weather-icon-img,
+  .weather-text-wrapper {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.weather-widget[data-alert-active='true'] {
+  .weather-temp {
+    font-size: 0.95rem;
+    line-height: 1.15;
+  }
+
+  .weather-city {
+    max-width: 11rem;
+  }
+}
+
+.weather-widget[data-animations-disabled='true'] {
+  animation: none;
+
+  .weather-shape-layer {
+    animation: none;
+    transition: none;
+  }
+
+  .weather-icon-img,
+  .weather-text-wrapper {
+    transition: none;
+  }
 }
 
 .weather-temp {

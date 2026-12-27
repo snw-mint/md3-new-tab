@@ -18,6 +18,8 @@ export interface AppSettings {
   clockStyle: string;
   clockScale: number;
   weatherEnabled: boolean;
+  weatherAlertsEnabled: boolean;
+  weatherDisableAnimations: boolean;
   tempUnit: 'C' | 'F';
   weatherCity: string;
   searchEnabled: boolean;
@@ -45,6 +47,7 @@ export interface AppSettings {
   customTabName: string;
   customFavicon: boolean;
   hideGoogleShortcuts: boolean;
+  disableAnimations: boolean;
 }
 
 export type WallpaperProvider = 'upload' | 'pexels' | 'pixabay' | 'media_commons' | 'bing';
@@ -80,11 +83,25 @@ export interface CityData {
   country?: string;
 }
 
+export type WeatherAlertType = 'storm' | 'wind_high' | 'uv_high' | 'temp_drop' | 'temp_rise';
+
+export interface WeatherAlert {
+  type: WeatherAlertType;
+  value?: number;
+}
+
 export interface WeatherApiResponse {
   current_weather: {
     temperature: number;
     weathercode: number;
     is_day: number | boolean;
+  };
+  hourly?: {
+    time: string[];
+    temperature_2m?: number[];
+    weathercode?: number[];
+    windspeed_10m?: number[];
+    uv_index?: number[];
   };
 }
 

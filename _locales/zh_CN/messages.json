@@ -565,8 +565,41 @@
   "weatherCelsius": {
     "message": "摄氏度 (°C)"
   },
+  "weatherUnitTitle": {
+    "message": "温度单位"
+  },
   "weatherFahrenheit": {
     "message": "华氏度 (°F)"
+  },
+  "weatherAlertsLabel": {
+    "message": "天气警报"
+  },
+  "weatherAnimationsTitle": {
+    "message": "小组件动画"
+  },
+  "weatherDisableAnimationsLabel": {
+    "message": "禁用小组件动画"
+  },
+  "disableAnimationsLabel": {
+    "message": "禁用动画"
+  },
+  "alertStormTitle": {
+    "message": "即将暴风雨"
+  },
+  "alertStormSummary": {
+    "message": "未来几小时"
+  },
+  "alertWindHighTitle": {
+    "message": "强风"
+  },
+  "alertUvHighTitle": {
+    "message": "高紫外线"
+  },
+  "alertTempDropTitle": {
+    "message": "气温骤降"
+  },
+  "alertTempRiseTitle": {
+    "message": "气温升高"
   },
   "shortcutEditTitle": {
     "message": "编辑"

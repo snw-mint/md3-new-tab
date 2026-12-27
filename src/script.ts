@@ -64,6 +64,12 @@ function applyRootLayoutAttributes(): void {
   } else {
     document.documentElement.removeAttribute('data-hide-app-launcher');
   }
+
+  if (state.disableAnimations) {
+    document.documentElement.setAttribute('data-disable-animations', 'true');
+  } else {
+    document.documentElement.removeAttribute('data-disable-animations');
+  }
 }
 
 function bootCritical(): void {

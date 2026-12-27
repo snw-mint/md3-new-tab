@@ -345,27 +345,6 @@ export function bindGlobalEvents(onShortcutsReady: (container: HTMLElement) => v
     });
   }
 
-  const tuRadios = document.querySelectorAll<HTMLInputElement>('input[name="tempUnit"]');
-  const syncTu = (u: 'C' | 'F') => {
-    tuRadios.forEach((r) => {
-      r.checked = r.value === u;
-    });
-  };
-
-  syncTu(globalState.current.tempUnit);
-
-  tuRadios.forEach((r) => {
-    r.addEventListener('change', () => {
-      if (r.checked) {
-        globalState.current.tempUnit = r.value as 'C' | 'F';
-      }
-    });
-  });
-
-  globalState.subscribe((s) => {
-    syncTu(s.tempUnit);
-  });
-
   const cityInput = document.getElementById('weatherCityInput') as HTMLInputElement;
   const cityInputWrapper = document.getElementById('cityInputWrapper');
   const clearCityBtn = document.getElementById('clearCityBtn') || cityInputWrapper?.querySelector('.clear-input-btn');

@@ -66,6 +66,21 @@
   }
 }
 
+html[data-disable-animations='true'] {
+  --dur-spatial-fast: 1ms;
+  --dur-spatial-default: 1ms;
+  --dur-effects-fast: 1ms;
+  --dur-effects-default: 1ms;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
 @mixin dark-theme-mapping {
   --color-primary: var(--sys-primary-dark);
   --color-on-primary: var(--sys-on-primary-dark);
