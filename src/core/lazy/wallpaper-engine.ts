@@ -196,7 +196,7 @@ export class WallpaperEngine {
               pixabay: 'Pixabay',
             };
             const sourceName = providerNames[config.provider] || config.provider;
-            let msg = t('fetchingImagePlaceholder', `Fetching ${sourceName} image...`);
+            let msg = t('fetchingImagePlaceholder', `Fetching ${sourceName} wallpaper...`);
             if (msg.includes('$SOURCE$')) {
               msg = msg.replace(/\$SOURCE\$/g, sourceName);
             }
@@ -340,7 +340,7 @@ export class WallpaperEngine {
         pixabay: 'Pixabay',
       };
       const sourceName = providerNames[config.provider] || config.provider;
-      let msg = t('fetchingImagePlaceholder', `Fetching ${sourceName} image...`);
+      let msg = t('fetchingImagePlaceholder', `Fetching ${sourceName} wallpaper...`);
       if (msg.includes('$SOURCE$')) msg = msg.replace(/\$SOURCE\$/g, sourceName);
       showSnackbar({ text: msg, duration: 0 });
     }

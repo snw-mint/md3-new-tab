@@ -670,7 +670,7 @@
     "message": "Nova Guia"
   },
   "fetchingImagePlaceholder": {
-    "message": "Carregando a imagem da $SOURCE$...",
+    "message": "Carregando o papel de parede da $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"

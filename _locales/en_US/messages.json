@@ -667,7 +667,7 @@
     "message": "New Tab"
   },
   "fetchingImagePlaceholder": {
-    "message": "Fetching $SOURCE$ image...",
+    "message": "Fetching $SOURCE$ wallpaper...",
     "placeholders": {
       "source": {
         "content": "$1"

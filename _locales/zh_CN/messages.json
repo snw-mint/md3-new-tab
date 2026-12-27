@@ -667,7 +667,7 @@
     "message": "New Tab"
   },
   "fetchingImagePlaceholder": {
-    "message": "从 $SOURCE$ 寻找图像...",
+    "message": "从 $SOURCE$ 获取壁纸...",
     "placeholders": {
       "source": {
         "content": "$1"
