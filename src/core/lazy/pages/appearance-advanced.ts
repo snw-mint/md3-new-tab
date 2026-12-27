@@ -100,7 +100,10 @@ export const template = `<div class="settings-inner-card">
             <svg class="checkbox-inactive" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor"><use href="#icon-checkbox-off" /></svg>
             <svg class="checkbox-active" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor"><use href="#icon-checkbox-on" /></svg>
           </span>
-          <span class="checkbox-text" data-i18n="disableAnimationsLabel">Disable animations</span>
+          <span style="position: relative; display: inline-flex; align-items: center">
+            <span class="checkbox-text" data-i18n="disableAnimationsLabel">Disable animations</span>
+            <span class="new-feature-badge" data-i18n="newFeatureBadge">NEW</span>
+          </span>
         </label>
       </div>
     </div>

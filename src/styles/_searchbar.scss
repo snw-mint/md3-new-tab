@@ -123,7 +123,10 @@ html[data-search-enabled='false'] .search-bar {
   opacity: 0;
   visibility: hidden;
   transform: translateY(-0.5rem);
-  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    opacity var(--dur-effects-default) var(--ease-effects),
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast),
+    visibility 0s var(--dur-effects-default);
   z-index: 20;
 
   &::-webkit-scrollbar {
@@ -143,6 +146,10 @@ html[data-search-enabled='false'] .search-bar {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+    transition:
+      opacity var(--dur-effects-default) var(--ease-effects),
+      transform var(--dur-spatial-fast) var(--ease-spatial-fast),
+      visibility 0s 0s;
   }
 }
 

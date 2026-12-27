@@ -47,7 +47,10 @@ export const template = `<div class="settings-inner-card">
     </div>
 
     <div class="settings-group-card">
-      <h3 class="settings-group-title" data-i18n="advancedOptionsTitle">Advanced options</h3>
+      <div style="display: flex; align-items: center;">
+        <h3 class="settings-group-title" data-i18n="weatherAlertsLabel" style="margin-bottom: 0;">Weather alerts</h3>
+        <span class="new-feature-badge" data-i18n="newFeatureBadge">NEW</span>
+      </div>
 
       <div class="md3-checkbox-group" style="margin-top: 1rem;">
         <label class="md3-checkbox-label">
@@ -60,26 +63,7 @@ export const template = `<div class="settings-inner-card">
               <use href="#icon-checkbox-on" />
             </svg>
           </span>
-          <span style="position: relative; display: inline-flex; align-items: center">
-            <span class="checkbox-text" data-i18n="weatherAlertsLabel">Weather alerts</span>
-            <span class="new-feature-badge" data-i18n="newFeatureBadge">NEW</span>
-          </span>
-        </label>
-
-        <label class="md3-checkbox-label">
-          <input type="checkbox" id="advWeatherDisableAnimationsToggle" class="md3-checkbox-input" />
-          <span class="md3-checkbox-box">
-            <svg class="checkbox-inactive" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor">
-              <use href="#icon-checkbox-off" />
-            </svg>
-            <svg class="checkbox-active" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor">
-              <use href="#icon-checkbox-on" />
-            </svg>
-          </span>
-          <span style="position: relative; display: inline-flex; align-items: center">
-            <span class="checkbox-text" data-i18n="weatherDisableAnimationsLabel">Disable widget animations</span>
-            <span class="new-feature-badge" data-i18n="newFeatureBadge">NEW</span>
-          </span>
+          <span class="checkbox-text" data-i18n="weatherAlertsLabel">Weather alerts</span>
         </label>
       </div>
     </div>
@@ -89,7 +73,6 @@ export const template = `<div class="settings-inner-card">
 export function init(container: HTMLElement): void {
   const unitRadios = container.querySelectorAll<HTMLInputElement>('input[name="advTempUnit"]');
   const alertsToggle = container.querySelector<HTMLInputElement>('#advWeatherAlertsToggle');
-  const disableAnimationsToggle = container.querySelector<HTMLInputElement>('#advWeatherDisableAnimationsToggle');
 
   unitRadios.forEach((radio) => {
     radio.addEventListener('change', () => {
@@ -106,13 +89,6 @@ export function init(container: HTMLElement): void {
     });
   }
 
-  if (disableAnimationsToggle) {
-    disableAnimationsToggle.addEventListener('change', (e) => {
-      const target = e.target as HTMLInputElement;
-      globalState.current.weatherDisableAnimations = target.checked;
-    });
-  }
-
   const syncState = () => {
     const state = globalState.current;
     unitRadios.forEach((radio) => {
@@ -120,9 +96,6 @@ export function init(container: HTMLElement): void {
     });
     if (alertsToggle && alertsToggle.checked !== state.weatherAlertsEnabled) {
       alertsToggle.checked = state.weatherAlertsEnabled;
-    }
-    if (disableAnimationsToggle && disableAnimationsToggle.checked !== state.weatherDisableAnimations) {
-      disableAnimationsToggle.checked = state.weatherDisableAnimations;
     }
   };
 

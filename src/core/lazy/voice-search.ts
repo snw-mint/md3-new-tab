@@ -71,7 +71,7 @@ export function initVoiceSearch(options: VoiceSearchOptions) {
           voiceSearchBtn.setAttribute('aria-pressed', 'true');
           try {
             micAudio.currentTime = 0;
-            micAudio.play().catch((err) => console.log('SFX play blocked:', err));
+            micAudio.play().catch(() => {});
           } catch (e) {
             console.warn('Audio system unavailable:', e);
           }

@@ -87,20 +87,6 @@
   }
 }
 
-.weather-widget[data-animations-disabled='true'] {
-  animation: none;
-
-  .weather-shape-layer {
-    animation: none;
-    transition: none;
-  }
-
-  .weather-icon-img,
-  .weather-text-wrapper {
-    transition: none;
-  }
-}
-
 .weather-temp {
   font-size: 1.25rem;
   font-weight: 600;

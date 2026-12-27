@@ -1,5 +1,6 @@
 import { globalState } from '../shared/state';
 import { mountTemplate } from '../shared/dom-units';
+import { closeAllPopups } from '../shared/popup-manager';
 
 const DEFAULT_PALETTE = 'expressive';
 const DEFAULT_COLOR = '#65558F';
@@ -114,6 +115,7 @@ class PaletteManager {
       const { getHueFromHex, getHexFromHue } = await import('../lazy/palette-engine');
 
       const toggleModal = (show: boolean) => {
+        if (show) closeAllPopups('customColorModal', { keepSidebar: true });
         modal.classList.toggle('active', show);
         overlay.classList.toggle('active', show);
       };
@@ -156,6 +158,7 @@ class PaletteManager {
       if (!this.pickerInitialized) {
         void setupColorPicker();
       } else {
+        closeAllPopups('customColorModal', { keepSidebar: true });
         document.getElementById('customColorModal')?.classList.add('active');
         document.getElementById('colorPickerOverlay')?.classList.add('active');
       }

@@ -22,7 +22,7 @@ interface CachedPage {
   scrollTop: number;
 }
 
-const ANIM_MS = 300;
+const ANIM_MS = 500;
 
 function afterAnim(el: HTMLElement, fn: () => void): void {
   const done = () => fn();

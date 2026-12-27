@@ -9,6 +9,7 @@ import { showSnackbar } from './core/ui/snackbar';
 import { globalState } from './core/shared/state';
 import { getSavedEngine, applyEngineToForm, bindSearchForm } from './core/boot/search';
 import { loadTranslations } from './core/shared/i18n';
+import { closeAllPopups } from './core/shared/popup-manager';
 
 let searchInitialized = false;
 let suggestionsBound = false;
@@ -204,6 +205,8 @@ function bootInteractive(): void {
 
     launcherBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      const willOpen = !launcherPopup.classList.contains('active');
+      if (willOpen) closeAllPopups('launcherPopup');
       launcherPopup.classList.toggle('active');
       if (!launcherLoaded) loadLauncher();
     });
@@ -239,6 +242,8 @@ function bootInteractive(): void {
 
     engineBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      const willOpen = !engineDropdown.classList.contains('active');
+      if (willOpen) closeAllPopups('engineDropdown');
       engineDropdown.classList.toggle('active');
       if (!engineLoaded) loadSearchEngineDropdown();
     });

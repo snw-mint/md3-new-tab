@@ -29,7 +29,6 @@ class ReactiveState {
       clockScale: 6,
       weatherEnabled: false,
       weatherAlertsEnabled: false,
-      weatherDisableAnimations: false,
       tempUnit: 'C',
       weatherCity: '',
       searchEnabled: true,

@@ -7,6 +7,7 @@
  */
 
 import { SidebarRouter } from './sidebar-router';
+import { closeAllPopups } from '../shared/popup-manager';
 
 let router: SidebarRouter | null = null;
 
@@ -17,6 +18,9 @@ export function initSidebarControls(): void {
 
   const toggleSidebar = () => {
     const isOpening = !body.classList.contains('sidebar-open');
+    if (isOpening) {
+      closeAllPopups('settingsSidebar');
+    }
     body.classList.toggle('sidebar-open');
 
     if (isOpening) {

@@ -574,12 +574,6 @@
   "weatherAlertsLabel": {
     "message": "Weather alerts"
   },
-  "weatherAnimationsTitle": {
-    "message": "Widget animations"
-  },
-  "weatherDisableAnimationsLabel": {
-    "message": "Disable widget animations"
-  },
   "disableAnimationsLabel": {
     "message": "Disable animations"
   },

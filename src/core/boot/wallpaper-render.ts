@@ -7,7 +7,8 @@ const WALLPAPER_DB_VERSION = 1;
 export const WALLPAPER_STORE_NAME = 'wallpapers';
 const WALLPAPER_PAUSED_KEY = 'ent_wallpaper_video_paused';
 const LOW_BATTERY_THRESHOLD = 0.3;
-const LOOP_FADE_SECONDS = 0.6;
+const LOOP_FADE_SECONDS = 0.8;
+const LOOP_FADE_MS = LOOP_FADE_SECONDS * 1000;
 
 interface BatteryStatusManager extends EventTarget {
   charging: boolean;
@@ -21,6 +22,10 @@ let i18nControlBound = false;
 let batteryMonitorPromise: Promise<void> | null = null;
 let batteryLowActive = false;
 let batteryOverrideInSession = false;
+let activeVideoEl: HTMLVideoElement | null = null;
+let standbyVideoEl: HTMLVideoElement | null = null;
+let crossfadeInProgress = false;
+let crossfadeCleanupTimer: ReturnType<typeof setTimeout> | null = null;
 
 export function isVideoBlob(blob: Blob | null): boolean {
   return Boolean(blob && blob.type.startsWith('video/'));
@@ -146,17 +151,16 @@ function initBatteryMonitor(): Promise<void> {
 }
 
 export function syncVideoPlaybackState(): void {
-  const video = document.getElementById('wallpaperVideo') as HTMLVideoElement | null;
-  if (!video) return;
+  if (!activeVideoEl) return;
 
   if (shouldPauseVideo()) {
-    video.pause();
+    activeVideoEl.pause();
+    standbyVideoEl?.pause();
   } else {
-    video.play().catch(() => {});
-  }
-  if (!i18nControlBound) {
-    i18nControlBound = true;
-    document.addEventListener('i18nReady', updateVideoPlaybackControl);
+    activeVideoEl.play().catch(() => {});
+    if (crossfadeInProgress) {
+      standbyVideoEl?.play().catch(() => {});
+    }
   }
 
   updateVideoPlaybackControl();
@@ -183,14 +187,29 @@ export function syncWallpaperVideoState(isVideo: boolean): void {
   }
 }
 
-export function removeVideoWallpaper(): void {
-  const existing = document.getElementById('wallpaperVideo') as HTMLVideoElement | null;
-  if (existing) {
-    existing.pause();
-    existing.removeAttribute('src');
-    existing.load();
-    existing.remove();
+function clearCrossfadeTimer(): void {
+  if (crossfadeCleanupTimer !== null) {
+    clearTimeout(crossfadeCleanupTimer);
+    crossfadeCleanupTimer = null;
   }
+  crossfadeInProgress = false;
+}
+
+function disposeVideoElement(video: HTMLVideoElement | null): void {
+  if (!video) return;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.remove();
+}
+
+export function removeVideoWallpaper(): void {
+  clearCrossfadeTimer();
+  disposeVideoElement(activeVideoEl);
+  disposeVideoElement(standbyVideoEl);
+  activeVideoEl = null;
+  standbyVideoEl = null;
+  document.querySelectorAll('.wallpaper-video-layer').forEach((el) => el.remove());
   removeVideoPlaybackControl();
   document.body?.removeAttribute('data-wallpaper-video');
 }
@@ -200,6 +219,67 @@ function bindVideoVisibility(): void {
   videoVisibilityBound = true;
   document.addEventListener('visibilitychange', () => {
     syncVideoPlaybackState();
+  });
+}
+
+function createVideoLayer(id: string): HTMLVideoElement {
+  const video = document.createElement('video');
+  video.id = id;
+  video.className = 'wallpaper-video-layer';
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  return video;
+}
+
+function triggerLoopCrossfade(): void {
+  if (crossfadeInProgress || !activeVideoEl || !standbyVideoEl || shouldPauseVideo()) return;
+
+  const outgoing = activeVideoEl;
+  const incoming = standbyVideoEl;
+
+  if (incoming.readyState < 2) {
+    outgoing.currentTime = 0;
+    outgoing.play().catch(() => {});
+    return;
+  }
+
+  crossfadeInProgress = true;
+  incoming.currentTime = 0;
+  outgoing.classList.remove('is-top');
+  incoming.classList.add('is-top');
+  incoming.play().catch(() => {});
+
+  requestAnimationFrame(() => {
+    incoming.classList.add('visible');
+  });
+
+  crossfadeCleanupTimer = setTimeout(() => {
+    outgoing.pause();
+    outgoing.classList.remove('visible', 'is-top');
+    outgoing.currentTime = 0;
+    activeVideoEl = incoming;
+    standbyVideoEl = outgoing;
+    crossfadeInProgress = false;
+    crossfadeCleanupTimer = null;
+  }, LOOP_FADE_MS + 60);
+}
+
+function bindVideoLoopEvents(video: HTMLVideoElement): void {
+  video.addEventListener('timeupdate', () => {
+    if (video !== activeVideoEl || crossfadeInProgress) return;
+    if (!Number.isFinite(video.duration) || video.duration <= LOOP_FADE_SECONDS * 2) return;
+    const remaining = video.duration - video.currentTime;
+    if (remaining <= LOOP_FADE_SECONDS) {
+      triggerLoopCrossfade();
+    }
+  });
+
+  video.addEventListener('ended', () => {
+    if (video !== activeVideoEl) return;
+    if (!crossfadeInProgress) {
+      triggerLoopCrossfade();
+    }
   });
 }
 
@@ -214,49 +294,50 @@ export function applyVideoWallpaper(
     wallpaperLayer.style.backgroundImage = 'none';
   }
 
-  let video = document.getElementById('wallpaperVideo') as HTMLVideoElement | null;
-  if (!video) {
-    video = document.createElement('video');
-    video.id = 'wallpaperVideo';
-    video.className = 'wallpaper-video-layer';
-    video.loop = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = 'auto';
+  const needsNewElements = !activeVideoEl || !standbyVideoEl || !activeVideoEl.isConnected || !standbyVideoEl.isConnected;
+  const urlChanged = activeVideoEl?.src !== url;
 
-    video.addEventListener('timeupdate', () => {
-      if (!video || !Number.isFinite(video.duration) || video.duration <= LOOP_FADE_SECONDS * 2) {
-        return;
-      }
-      const remaining = video.duration - video.currentTime;
-      if (remaining <= LOOP_FADE_SECONDS) {
-        video.classList.remove('visible');
-      } else if (!video.classList.contains('visible') && video.readyState >= 2) {
-        video.classList.add('visible');
-      }
-    });
+  if (needsNewElements) {
+    clearCrossfadeTimer();
+    document.querySelectorAll('.wallpaper-video-layer').forEach((el) => el.remove());
+
+    activeVideoEl = createVideoLayer('wallpaperVideo');
+    standbyVideoEl = createVideoLayer('wallpaperVideoStandby');
+    bindVideoLoopEvents(activeVideoEl);
+    bindVideoLoopEvents(standbyVideoEl);
 
     if (wallpaperLayer) {
-      wallpaperLayer.insertAdjacentElement('beforebegin', video);
+      wallpaperLayer.insertAdjacentElement('beforebegin', standbyVideoEl);
+      wallpaperLayer.insertAdjacentElement('beforebegin', activeVideoEl);
     } else {
-      document.body.prepend(video);
+      document.body.prepend(standbyVideoEl);
+      document.body.prepend(activeVideoEl);
     }
   }
 
-  video.autoplay = !shouldPauseVideo();
+  const primary = activeVideoEl!;
+  const secondary = standbyVideoEl!;
+
+  primary.autoplay = !shouldPauseVideo();
+  secondary.autoplay = false;
 
   const revealVideo = () => {
     requestAnimationFrame(() => {
-      video.classList.add('visible');
+      primary.classList.add('visible', 'is-top');
     });
   };
 
-  if (video.src !== url) {
-    video.classList.remove('visible');
-    video.addEventListener('loadeddata', revealVideo, { once: true });
-    video.src = url;
+  if (urlChanged) {
+    clearCrossfadeTimer();
+    primary.classList.remove('visible', 'is-top');
+    secondary.classList.remove('visible', 'is-top');
+    secondary.pause();
+
+    primary.addEventListener('loadeddata', revealVideo, { once: true });
+    primary.src = url;
+    secondary.src = url;
     setTrackedWallpaperObjectUrl(url);
-  } else if (video.readyState >= 2) {
+  } else if (primary.readyState >= 2) {
     revealVideo();
   }
 

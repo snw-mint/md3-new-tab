@@ -1,4 +1,5 @@
 import { globalState } from '../shared/state';
+import { closeAllPopups } from '../shared/popup-manager';
 import { t } from '../shared/i18n';
 import { ShortcutItem } from '../shared/types';
 import { FOLDER_ICON, SHORTCUT_ICON } from '../shared/icons';
@@ -202,6 +203,7 @@ export class ShortcutsManager {
       this.closeAllDropdowns();
 
       if (dropdown && !isActive) {
+        closeAllPopups('shortcuts');
         dropdown.classList.add('active');
       }
       return;
@@ -251,7 +253,10 @@ export class ShortcutsManager {
       }
       const isActive = addCard.classList.contains('active');
       this.closeAllDropdowns();
-      if (!isActive) addCard.classList.add('active');
+      if (!isActive) {
+        closeAllPopups('shortcuts');
+        addCard.classList.add('active');
+      }
       return;
     }
 

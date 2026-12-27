@@ -163,10 +163,6 @@
 
 .wallpaper-edit-dialog {
   max-width: 26rem;
-
-  .hidden {
-    display: none;
-  }
 }
 
 .md3-wallpaper-dropzone {
@@ -195,6 +191,10 @@
     border-style: solid;
     border-color: transparent;
     cursor: default;
+
+    .dropzone-empty {
+      display: none;
+    }
   }
 
   .dropzone-empty {
@@ -206,6 +206,10 @@
     padding: 1.25rem;
     text-align: center;
     color: var(--color-on-surface-variant);
+
+    &.hidden {
+      display: none;
+    }
   }
 
   .dropzone-icon {
@@ -231,6 +235,10 @@
     position: relative;
     width: 100%;
     height: 100%;
+
+    &.hidden {
+      display: none;
+    }
   }
 
   .dropzone-thumb {
@@ -238,6 +246,10 @@
     height: 100%;
     object-fit: cover;
     display: block;
+
+    &.hidden {
+      display: none;
+    }
   }
 
   .dropzone-actions {

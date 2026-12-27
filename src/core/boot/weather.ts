@@ -230,7 +230,7 @@ function renderSlideContent(slide: WeatherSlide, animate: boolean): void {
     }
   };
 
-  if (!animate || globalState.current.disableAnimations || globalState.current.weatherDisableAnimations) {
+  if (!animate || globalState.current.disableAnimations) {
     widgetEl.classList.remove('is-switching');
     applySlide();
     return;
@@ -334,12 +334,6 @@ export async function updateWeatherWidget(): Promise<void> {
 
   renderSlideContent(activeSlides[currentSlideIndex], false);
   startSlideRotation(widgetEl);
-
-  if (globalState.current.weatherDisableAnimations) {
-    widgetEl.setAttribute('data-animations-disabled', 'true');
-  } else {
-    widgetEl.removeAttribute('data-animations-disabled');
-  }
 
   widgetEl.href = `https://www.google.com/search?q=google+weather&oq=google+weather`;
   widgetEl.style.display = 'flex';

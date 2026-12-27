@@ -34,6 +34,7 @@ src/
     │   ├── i18n.ts
     │   ├── icons.ts
     │   ├── permissions.ts
+    │   ├── popup-manager.ts
     │   ├── state.ts
     │   └── types.ts
     ├── boot/
@@ -65,11 +66,15 @@ src/
         ├── shortcuts-modals.ts
         ├── voice-search.ts
         ├── wallpaper-engine.ts
+        ├── wallpaper-modal.ts
         ├── wallpaper-storage.ts
         ├── pages/
         │   ├── appearance-advanced.ts
         │   ├── display-advanced.ts
-        │   └── wallpaper-advanced.ts
+        │   ├── search-advanced.ts
+        │   ├── shortcuts-advanced.ts
+        │   ├── wallpaper-advanced.ts
+        │   └── weather-advanced.ts
         └── providers/
             ├── wallpaper-apis.ts
             ├── wallpaper-refresh.ts
@@ -102,6 +107,7 @@ Stateless helpers, constants, and core state imported across layers.
 | `i18n.ts` | Async translation loader (`loadTranslations`, `applyTranslations`, `t`). |
 | `icons.ts` | Shared `<svg><use ... /></svg>` HTML strings referencing `icons/symbols.html`. |
 | `permissions.ts` | Chrome optional host permission checks and prompts. |
+| `popup-manager.ts` | Centralized helper closing open popups/dropdowns so only one is active at a time. |
 | `state.ts` | Reactive `Proxy` state syncing mutations to `localStorage` and notifying subscribers. |
 | `types.ts` | Shared TypeScript interfaces (`AppSettings`, `CityData`, `WeatherApiResponse`, `GeocodingResult`, etc.). |
 
@@ -141,9 +147,9 @@ Persistent chrome and overlay controllers initialized on demand or at startup.
 
 On-demand chunks split by Vite and loaded upon interaction or cache miss:
 
-- **Interactions & Inputs**: `ask-ai.ts`, `drag-drop.ts`, `launcher.ts` (+ `launcher-data.ts`), `md3-select.ts`, `search-engine-dropdown.ts` (+ `search-engine-data.ts`), `search-suggestions.ts` (+ `frequent-searches.ts`), `shortcuts-modals.ts`, `voice-search.ts`, `backup.ts`.
+- **Interactions & Inputs**: `ask-ai.ts`, `drag-drop.ts`, `launcher.ts` (+ `launcher-data.ts`), `md3-select.ts`, `search-engine-dropdown.ts` (+ `search-engine-data.ts`), `search-suggestions.ts` (+ `frequent-searches.ts`), `shortcuts-modals.ts`, `voice-search.ts`, `wallpaper-modal.ts`, `backup.ts`.
 - **Engines & Storage**: `palette-engine.ts` (`@material/material-color-utilities`), `wallpaper-engine.ts`, `wallpaper-storage.ts` (IndexedDB).
-- **Subpages (`pages/`)**: `appearance-advanced.ts`, `display-advanced.ts`, `wallpaper-advanced.ts`.
+- **Subpages (`pages/`)**: `appearance-advanced.ts`, `display-advanced.ts`, `search-advanced.ts`, `shortcuts-advanced.ts`, `wallpaper-advanced.ts`, `weather-advanced.ts`.
 - **Network Providers (`providers/`)**: `wallpaper-apis.ts`, `wallpaper-refresh.ts`, `weather-api.ts` (Open-Meteo weather forecast & geocoding).
 
 `vite.config.ts` resolves `<include>` partials during HTML transform and minifies emitted HTML, CSS, JSON, and `dist/scripts/` assets in `closeBundle()`.

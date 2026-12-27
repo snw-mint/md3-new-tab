@@ -574,12 +574,6 @@
   "weatherAlertsLabel": {
     "message": "天气警报"
   },
-  "weatherAnimationsTitle": {
-    "message": "小组件动画"
-  },
-  "weatherDisableAnimationsLabel": {
-    "message": "禁用小组件动画"
-  },
   "disableAnimationsLabel": {
     "message": "禁用动画"
   },

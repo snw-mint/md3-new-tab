@@ -19,7 +19,6 @@ export interface AppSettings {
   clockScale: number;
   weatherEnabled: boolean;
   weatherAlertsEnabled: boolean;
-  weatherDisableAnimations: boolean;
   tempUnit: 'C' | 'F';
   weatherCity: string;
   searchEnabled: boolean;

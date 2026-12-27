@@ -12,6 +12,7 @@ import { globalState } from '../shared/state';
 import { updateWeatherWidget } from './weather';
 import { initShortcuts } from './shortcuts-render';
 import { t } from '../shared/i18n';
+import { closeAllPopups } from '../shared/popup-manager';
 import {
   HOST_PERMISSIONS,
   WALLPAPER_PROVIDER_CONFIGS,
@@ -442,6 +443,7 @@ export function bindGlobalEvents(onShortcutsReady: (container: HTMLElement) => v
             cityAutocompleteList.appendChild(item);
           }
           
+          closeAllPopups('cityAutocompletePopup', { keepSidebar: true });
           cityAutocompletePopup.classList.add('active');
           positionAutocomplete();
         } catch (error) {

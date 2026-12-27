@@ -10,6 +10,7 @@ let activeSelectTrigger: HTMLButtonElement | null = null;
 let _popup: HTMLElement | null = null;
 let listContainer: HTMLDivElement | null = null;
 import { t } from '../shared/i18n';
+import { closeAllPopups } from '../shared/popup-manager';
 
 export function closeSelectPopup(): void {
   if (_popup) _popup.classList.remove('active');
@@ -131,6 +132,7 @@ export function initCustomSelectSystem(): void {
       listContainer!.appendChild(item);
     });
 
+    closeAllPopups('md3-custom-select-popup', { keepSidebar: true });
     popup!.classList.add('active');
     positionPopup(trigger);
 

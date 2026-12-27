@@ -7,6 +7,7 @@
  */
 
 import { globalState } from '../shared/state';
+import { closeAllPopups } from '../shared/popup-manager';
 import { SEARCH_ICON, FREQUENT_ICON } from '../shared/icons';
 import { getFrequentSearches } from './frequent-searches';
 
@@ -121,6 +122,7 @@ function renderSuggestions(container: HTMLElement, items: SuggestionItem[], sear
   });
 
   container.appendChild(list);
+  closeAllPopups('suggestionsContainer');
   container.classList.add('active');
 }
 
