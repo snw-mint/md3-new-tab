@@ -7,6 +7,7 @@ const WALLPAPER_DB_VERSION = 1;
 export const WALLPAPER_STORE_NAME = 'wallpapers';
 const WALLPAPER_PAUSED_KEY = 'ent_wallpaper_video_paused';
 const LOW_BATTERY_THRESHOLD = 0.3;
+const LOOP_FADE_SECONDS = 0.6;
 
 interface BatteryStatusManager extends EventTarget {
   charging: boolean;
@@ -222,6 +223,19 @@ export function applyVideoWallpaper(
     video.muted = true;
     video.playsInline = true;
     video.preload = 'auto';
+
+    video.addEventListener('timeupdate', () => {
+      if (!video || !Number.isFinite(video.duration) || video.duration <= LOOP_FADE_SECONDS * 2) {
+        return;
+      }
+      const remaining = video.duration - video.currentTime;
+      if (remaining <= LOOP_FADE_SECONDS) {
+        video.classList.remove('visible');
+      } else if (!video.classList.contains('visible') && video.readyState >= 2) {
+        video.classList.add('visible');
+      }
+    });
+
     if (wallpaperLayer) {
       wallpaperLayer.insertAdjacentElement('beforebegin', video);
     } else {

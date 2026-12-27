@@ -48,7 +48,7 @@ textarea,
   z-index: -2;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--dur-effects-default) var(--ease-effects);
+  transition: opacity 0.55s var(--ease-effects);
 
   &.visible {
     opacity: 1;
@@ -98,23 +98,7 @@ textarea,
 }
 
 body.has-wallpaper {
-  .wallpaper-video-layer {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-effects-default) var(--ease-effects);
-
-  &.visible {
-    opacity: 1;
-  }
-}
-
-.wallpaper-layer {
+  .wallpaper-layer {
     opacity: 1;
 
     &::after {
