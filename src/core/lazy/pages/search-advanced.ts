@@ -44,6 +44,7 @@ export const template = `<div class="settings-inner-card">
     <div class="settings-group-card">
       <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
         <h3 class="settings-group-title" data-i18n="searchBarWidthTitle" style="margin-bottom: 0;">Search bar size</h3>
+        <span class="new-feature-badge" data-i18n="newFeatureBadge">NEW</span>
       </div>
 
       <div class="slider-group">

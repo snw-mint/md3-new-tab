@@ -47,7 +47,7 @@ export const template = `<div class="settings-inner-card">
     </div>
 
     <div class="settings-group-card">
-      <h3 class="settings-group-title" data-i18n="weatherAlertsLabel">Weather alerts</h3>
+      <h3 class="settings-group-title" data-i18n="advancedOptionsTitle">Advanced options</h3>
 
       <div class="md3-checkbox-group" style="margin-top: 1rem;">
         <label class="md3-checkbox-label">
@@ -60,15 +60,12 @@ export const template = `<div class="settings-inner-card">
               <use href="#icon-checkbox-on" />
             </svg>
           </span>
-          <span class="checkbox-text" data-i18n="weatherAlertsLabel">Weather alerts</span>
+          <span style="position: relative; display: inline-flex; align-items: center">
+            <span class="checkbox-text" data-i18n="weatherAlertsLabel">Weather alerts</span>
+            <span class="new-feature-badge" data-i18n="newFeatureBadge">NEW</span>
+          </span>
         </label>
-      </div>
-    </div>
 
-    <div class="settings-group-card">
-      <h3 class="settings-group-title" data-i18n="weatherAnimationsTitle">Widget animations</h3>
-
-      <div class="md3-checkbox-group" style="margin-top: 1rem;">
         <label class="md3-checkbox-label">
           <input type="checkbox" id="advWeatherDisableAnimationsToggle" class="md3-checkbox-input" />
           <span class="md3-checkbox-box">
@@ -79,7 +76,10 @@ export const template = `<div class="settings-inner-card">
               <use href="#icon-checkbox-on" />
             </svg>
           </span>
-          <span class="checkbox-text" data-i18n="weatherDisableAnimationsLabel">Disable widget animations</span>
+          <span style="position: relative; display: inline-flex; align-items: center">
+            <span class="checkbox-text" data-i18n="weatherDisableAnimationsLabel">Disable widget animations</span>
+            <span class="new-feature-badge" data-i18n="newFeatureBadge">NEW</span>
+          </span>
         </label>
       </div>
     </div>
