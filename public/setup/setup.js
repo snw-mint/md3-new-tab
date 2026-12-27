@@ -106,7 +106,8 @@ function applyTheme(theme) {
 }
 
 function getCurrentTheme() {
-  return localStorage.getItem('theme') || 'auto';
+  const saved = localStorage.getItem('theme') || 'device';
+  return saved === 'auto' ? 'device' : saved;
 }
 
 function getCurrentAccent() {
@@ -114,7 +115,7 @@ function getCurrentAccent() {
 }
 
 function saveAppearance() {
-  const theme = document.querySelector('.theme-circle-big.active')?.dataset.theme || 'auto';
+  const theme = document.querySelector('.theme-circle-big.active')?.dataset.theme || 'device';
   const palette = document.querySelector('.color-circle-btn.active')?.dataset.palette || 'expressive';
   const name = document.getElementById('input-name')?.value.trim() || '';
   const langSelect = document.getElementById('select-language');

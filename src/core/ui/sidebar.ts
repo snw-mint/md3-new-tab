@@ -61,7 +61,8 @@ export function initThemeControls(): void {
       html.setAttribute('data-theme', theme);
     }
   };
-  const savedTheme = localStorage.getItem('theme') || 'device';
+  const rawTheme = localStorage.getItem('theme') || 'device';
+  const savedTheme = rawTheme === 'auto' ? 'device' : rawTheme;
   applyTheme(savedTheme);
   buttons.forEach((btn) => {
     if (btn.getAttribute('data-theme-value') === savedTheme) {
