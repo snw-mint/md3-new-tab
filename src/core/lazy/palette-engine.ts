@@ -67,7 +67,10 @@ export function applyDynamicPalette(paletteId: string, customColorHex: string, s
   root.style.setProperty('--sys-on-tertiary-container-light', hexFromArgb(lightScheme.onTertiaryContainer));
   root.style.setProperty('--sys-error-light', hexFromArgb(lightScheme.error));
   root.style.setProperty('--sys-on-error-light', hexFromArgb(lightScheme.onError));
-  root.style.setProperty('--sys-surface-variant-light', hexFromArgb(lightScheme.surfaceVariant));
+  root.style.setProperty(
+    '--sys-surface-variant-light',
+    isDefault ? '#e4e4e4' : hexFromArgb(lightScheme.surfaceVariant),
+  );
   root.style.setProperty('--sys-on-surface-variant-light', hexFromArgb(lightScheme.onSurfaceVariant));
 
   const profile = SURFACE_PROFILES[localStorage.getItem('ent_surface_tint') ?? 'chrome'] ?? SURFACE_PROFILES.chrome;
@@ -77,9 +80,9 @@ export function applyDynamicPalette(paletteId: string, customColorHex: string, s
 
   root.style.setProperty('--sys-background-light', isDefault ? '#ffffff' : (profile.lightPage ?? n(L[0])));
   root.style.setProperty('--sys-surface-light', isDefault ? '#ffffff' : n(L[0]));
-  root.style.setProperty('--sys-surface-container-light', isDefault ? '#ffffff' : n(L[1]));
-  root.style.setProperty('--sys-surface-container-high-light', isDefault ? '#ffffff' : n(L[2]));
-  root.style.setProperty('--sys-surface-container-highest-light', isDefault ? '#ffffff' : n(L[3]));
+  root.style.setProperty('--sys-surface-container-light', isDefault ? '#f3f3f3' : n(L[1]));
+  root.style.setProperty('--sys-surface-container-high-light', isDefault ? '#f0f0f0' : n(L[2]));
+  root.style.setProperty('--sys-surface-container-highest-light', isDefault ? '#e8e8e8' : n(L[3]));
 
   root.style.setProperty('--sys-primary-dark', hexFromArgb(darkScheme.primary));
   root.style.setProperty('--sys-on-primary-dark', hexFromArgb(darkScheme.onPrimary));
