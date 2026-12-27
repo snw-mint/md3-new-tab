@@ -391,6 +391,15 @@
   "askAiOption": {
     "message": "问AI"
   },
+  "searchControlsTitle": {
+    "message": "搜索控件"
+  },
+  "searchBarWidthTitle": {
+    "message": "搜索栏大小"
+  },
+  "searchBarWidthLabel": {
+    "message": "宽度"
+  },
   "languageTitle": {
     "message": "语言"
   },

@@ -130,6 +130,15 @@ export function initSidebarRouter(): void {
         init: m.init,
       })),
   });
+  router.register({
+    id: 'search-advanced',
+    keepAlive: true,
+    load: () =>
+      import('../lazy/pages/search-advanced').then((m) => ({
+        template: m.template,
+        init: m.init,
+      })),
+  });
   document.getElementById('advancedOptionsBtn')?.addEventListener('click', () => {
     router!.push('appearance-advanced');
   });
@@ -141,5 +150,8 @@ export function initSidebarRouter(): void {
   });
   document.getElementById('advancedShortcutsOptionsBtn')?.addEventListener('click', () => {
     router!.push('shortcuts-advanced');
+  });
+  document.getElementById('advancedSearchOptionsBtn')?.addEventListener('click', () => {
+    router!.push('search-advanced');
   });
 }

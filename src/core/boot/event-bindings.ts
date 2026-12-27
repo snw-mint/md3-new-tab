@@ -22,7 +22,7 @@ import {
 } from '../shared/permissions';
 
 export function bindGlobalEvents(onShortcutsReady: (container: HTMLElement) => void): void {
-  const { wallpaperToggle, wallpaperBlock, weatherToggle, weatherBlock, shortcutsToggle, shortcutsBlock, searchToggle, searchBlock, searchSuggestionsToggle, voiceSearchToggle, askAiToggle, launcherToggle, launcherBlock, displayToggle, displayBlock, displayStyleSelect } = DOM.settings;
+  const { wallpaperToggle, wallpaperBlock, weatherToggle, weatherBlock, shortcutsToggle, shortcutsBlock, searchToggle, searchBlock, searchSuggestionsToggle, launcherToggle, launcherBlock, displayToggle, displayBlock, displayStyleSelect } = DOM.settings;
 
   updateWeatherWidget();
 
@@ -83,12 +83,6 @@ export function bindGlobalEvents(onShortcutsReady: (container: HTMLElement) => v
     }
     if (searchSuggestionsToggle && searchSuggestionsToggle.checked !== state.searchSuggestionsEnabled) {
       searchSuggestionsToggle.checked = state.searchSuggestionsEnabled;
-    }
-    if (voiceSearchToggle && voiceSearchToggle.checked !== state.voiceSearchEnabled) {
-      voiceSearchToggle.checked = state.voiceSearchEnabled;
-    }
-    if (askAiToggle && askAiToggle.checked !== state.askAiEnabled) {
-      askAiToggle.checked = state.askAiEnabled;
     }
     updateWeatherWidget();
 
@@ -263,22 +257,6 @@ export function bindGlobalEvents(onShortcutsReady: (container: HTMLElement) => v
           if (searchSuggestionsToggle) searchSuggestionsToggle.checked = false;
         },
       );
-    });
-  }
-
-  if (voiceSearchToggle) {
-    voiceSearchToggle.checked = globalState.current.voiceSearchEnabled;
-    voiceSearchToggle.addEventListener('change', (e) => {
-      const target = e.target as HTMLInputElement;
-      globalState.current.voiceSearchEnabled = target.checked;
-    });
-  }
-
-  if (askAiToggle) {
-    askAiToggle.checked = globalState.current.askAiEnabled;
-    askAiToggle.addEventListener('change', (e) => {
-      const target = e.target as HTMLInputElement;
-      globalState.current.askAiEnabled = target.checked;
     });
   }
 

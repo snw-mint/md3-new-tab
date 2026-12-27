@@ -391,6 +391,15 @@
   "askAiOption": {
     "message": "Pergunte à IA"
   },
+  "searchControlsTitle": {
+    "message": "Controles da busca"
+  },
+  "searchBarWidthTitle": {
+    "message": "Tamanho da barra"
+  },
+  "searchBarWidthLabel": {
+    "message": "Largura"
+  },
   "languageTitle": {
     "message": "Idioma"
   },

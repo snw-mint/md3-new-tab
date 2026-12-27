@@ -34,6 +34,7 @@ class ReactiveState {
       searchSuggestionsEnabled: false,
       voiceSearchEnabled: false,
       askAiEnabled: false,
+      searchBarWidth: 49.95,
       shortcutsEnabled: true,
       shortcutsRows: '1',
       hideShortcutNames: false,
@@ -81,6 +82,12 @@ class ReactiveState {
 
     if (typeof initialState.clockScale !== 'number' || isNaN(initialState.clockScale)) {
       initialState.clockScale = 6;
+    }
+
+    if (typeof initialState.searchBarWidth !== 'number' || isNaN(initialState.searchBarWidth)) {
+      initialState.searchBarWidth = 49.95;
+    } else {
+      initialState.searchBarWidth = Math.min(49.95, Math.max(24, initialState.searchBarWidth));
     }
 
     if (!initialState.bingCountry) {

@@ -391,6 +391,15 @@
   "askAiOption": {
     "message": "Ask to AI"
   },
+  "searchControlsTitle": {
+    "message": "Search controls"
+  },
+  "searchBarWidthTitle": {
+    "message": "Search bar size"
+  },
+  "searchBarWidthLabel": {
+    "message": "Width"
+  },
   "languageTitle": {
     "message": "Language"
   },

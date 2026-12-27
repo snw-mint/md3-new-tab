@@ -24,6 +24,7 @@ export interface AppSettings {
   searchSuggestionsEnabled: boolean;
   voiceSearchEnabled: boolean;
   askAiEnabled: boolean;
+  searchBarWidth: number;
   shortcutsEnabled: boolean;
   shortcutsRows: string;
   hideShortcutNames: boolean;

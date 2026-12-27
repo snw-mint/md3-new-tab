@@ -51,6 +51,7 @@ function initSearchFeatures(): void {
 function applyRootLayoutAttributes(): void {
   const state = globalState.current;
   document.title = state.customTabName || 'New Tab';
+  document.documentElement.style.setProperty('--search-bar-width', `${state.searchBarWidth}rem`);
 
   if (state.hideGoogleShortcuts) {
     document.documentElement.setAttribute('data-hide-google-shortcuts', 'true');
