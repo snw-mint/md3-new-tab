@@ -1719,31 +1719,35 @@ body {
   appearance: none;
   border: none;
   width: 100%;
-  height: 4rem;
-  border-radius: 1rem;
+  height: 3rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-full);
   background-color: var(--color-primary-container);
   color: var(--color-on-primary-container);
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
   transition:
-    background-color 0.3s cubic-bezier(0.2, 0, 0, 1),
-    color 0.3s cubic-bezier(0.2, 0, 0, 1),
-    transform 0.1s ease,
-    filter 0.3s cubic-bezier(0.2, 0, 0, 1);
+    background-color var(--dur-effects-default) var(--ease-effects),
+    color var(--dur-effects-default) var(--ease-effects),
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast),
+    filter var(--dur-effects-default) var(--ease-effects);
 
   &:hover {
     filter: brightness(0.95);
   }
 
   &:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
   }
 
   svg {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
     fill: currentColor;
   }
 

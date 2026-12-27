@@ -39,6 +39,22 @@ textarea,
   display: flex;
 }
 
+.wallpaper-video-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-effects-default) var(--ease-effects);
+
+  &.visible {
+    opacity: 1;
+  }
+}
+
 .wallpaper-layer {
   position: fixed;
   top: 0;
@@ -82,7 +98,23 @@ textarea,
 }
 
 body.has-wallpaper {
-  .wallpaper-layer {
+  .wallpaper-video-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-effects-default) var(--ease-effects);
+
+  &.visible {
+    opacity: 1;
+  }
+}
+
+.wallpaper-layer {
     opacity: 1;
 
     &::after {
@@ -241,6 +273,83 @@ html[data-theme='dark'] body.has-wallpaper {
 
     &:hover {
       text-decoration: underline;
+    }
+  }
+}
+
+.wallpaper-playback-control {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-family);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0.65;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  transition:
+    opacity var(--dur-effects-default) var(--ease-effects),
+    background-color var(--dur-effects-default) var(--ease-effects),
+    padding var(--dur-spatial-fast) var(--ease-spatial-fast),
+    transform var(--dur-spatial-fast) var(--ease-spatial-fast);
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    fill: currentColor;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+  }
+
+  .wallpaper-playback-label {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-left: 0;
+    transition:
+      max-width var(--dur-spatial-fast) var(--ease-spatial-fast),
+      opacity var(--dur-effects-default) var(--ease-effects),
+      margin-left var(--dur-spatial-fast) var(--ease-spatial-fast);
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+    background-color: rgba(0, 0, 0, 0.35);
+    outline: none;
+
+    .wallpaper-playback-label {
+      max-width: 12rem;
+      opacity: 1;
+      margin-left: 0.375rem;
+    }
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  html.invert-overlay-dark-text & {
+    color: #1f1f1f;
+    text-shadow: none;
+
+    svg {
+      filter: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: rgba(255, 255, 255, 0.55);
     }
   }
 }

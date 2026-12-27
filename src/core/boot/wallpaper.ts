@@ -2,85 +2,17 @@ import { DOM } from '../shared/dom-refs';
 import { globalState } from '../shared/state';
 import {
   bootWallpaper,
-  clearWallpaper,
-  extractDominantColor,
-  setTrackedWallpaperObjectUrl,
   updateOverlay,
 } from './wallpaper-render';
-
-async function compressImageToWebP(file: File): Promise<{ blob: Blob; dominantColor: string }> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-
-      const canvas = document.createElement('canvas');
-      let { width, height } = img;
-
-      const MAX_WIDTH = 2560;
-      const MAX_HEIGHT = 1440;
-
-      if (width > height) {
-        if (width > MAX_WIDTH) {
-          height = Math.round((height * MAX_WIDTH) / width);
-          width = MAX_WIDTH;
-        }
-      } else {
-        if (height > MAX_HEIGHT) {
-          width = Math.round((width * MAX_HEIGHT) / height);
-          height = MAX_HEIGHT;
-        }
-      }
-
-      canvas.width = width;
-      canvas.height = height;
-
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        reject(new Error('Canvas context not available'));
-        return;
-      }
-
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, width, height);
-      ctx.drawImage(img, 0, 0, width, height);
-      const dominantColor = extractDominantColor(img);
-
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) {
-            reject(new Error('Failed to encode image as WebP'));
-            return;
-          }
-          resolve({ blob, dominantColor });
-        },
-        'image/webp',
-        0.85,
-      );
-    };
-
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error('Failed to load image for compression'));
-    };
-
-    img.src = url;
-  });
-}
 
 export function initWallpaper(): void {
   const {
     wallpaperUploadBtn,
-    wallpaperFileInput,
-    wallpaperAddIcon,
-    wallpaperRemoveIcon,
     wallpaperLayer,
     wallpaperUploadWrapper,
   } = DOM.settings;
 
-  if (!wallpaperUploadBtn || !wallpaperFileInput || !wallpaperAddIcon || !wallpaperRemoveIcon || !wallpaperLayer) {
+  if (!wallpaperUploadBtn || !wallpaperLayer) {
     return;
   }
 
@@ -119,12 +51,8 @@ export function initWallpaper(): void {
     if (isUpload) {
       if (state.wallpaperEnabled && state.wallpaperImage) {
         wallpaperUploadBtn.classList.add('active-state');
-        wallpaperAddIcon.style.display = 'none';
-        wallpaperRemoveIcon.style.display = '';
       } else {
         wallpaperUploadBtn.classList.remove('active-state');
-        wallpaperAddIcon.style.display = '';
-        wallpaperRemoveIcon.style.display = 'none';
         if (state.wallpaperEnabled && !state.wallpaperImage) {
           wallpaperLayer.style.backgroundImage = 'none';
           document.body.classList.remove('has-wallpaper');
@@ -181,51 +109,8 @@ export function initWallpaper(): void {
     attributeFilter: ['data-theme'],
   });
 
-  wallpaperUploadBtn.addEventListener('click', () => {
-    if (globalState.current.wallpaperImage) {
-      globalState.current.wallpaperImage = '';
-      clearWallpaper();
-      import('../lazy/wallpaper-storage').then(({ deleteWallpaperFromDB }) => deleteWallpaperFromDB());
-    } else {
-      wallpaperFileInput.click();
-    }
-  });
-
-  wallpaperFileInput.addEventListener('change', async (event) => {
-    const target = event.target as HTMLInputElement;
-    const file = target.files?.[0];
-
-    if (!file) return;
-    target.value = '';
-
-    try {
-      wallpaperUploadBtn.style.opacity = '0.7';
-      wallpaperUploadBtn.style.pointerEvents = 'none';
-
-      const { blob, dominantColor } = await compressImageToWebP(file);
-      const { saveWallpaperToDB } = await import('../lazy/wallpaper-storage');
-      await saveWallpaperToDB(blob);
-
-      globalState.current.wallpaperImage = 'idb';
-      globalState.current.wallpaperColor = dominantColor;
-
-      const blobUrl = URL.createObjectURL(blob);
-      setTrackedWallpaperObjectUrl(blobUrl);
-      wallpaperLayer.style.backgroundImage = `url('${blobUrl}')`;
-      updateOverlay(
-        globalState.current.wallpaperOverlay,
-        globalState.current.wallpaperEnabled,
-        globalState.current.wallpaperOverlayInverted,
-      );
-      requestAnimationFrame(() => {
-        document.body.classList.add('has-wallpaper');
-      });
-    } catch (error) {
-      console.error('Failed to compress and save wallpaper:', error);
-      alert('Failed to process image. It might be too large or corrupted.');
-    } finally {
-      wallpaperUploadBtn.style.opacity = '';
-      wallpaperUploadBtn.style.pointerEvents = '';
-    }
+  wallpaperUploadBtn.addEventListener('click', async () => {
+    const { openWallpaperEditModal } = await import('../lazy/wallpaper-modal');
+    await openWallpaperEditModal();
   });
 }

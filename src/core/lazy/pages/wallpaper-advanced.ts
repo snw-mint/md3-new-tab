@@ -11,7 +11,7 @@ import { globalState, setWallpaperCache } from '../../shared/state';
 import { applyTranslations } from '../../shared/i18n';
 import { WallpaperEngine } from '../wallpaper-engine';
 import { setLastRefreshTs } from '../providers/wallpaper-refresh';
-import { isDarkModeActive } from '../../boot/wallpaper-render';
+import { isDarkModeActive, setBatteryAutoPauseEnabled } from '../../boot/wallpaper-render';
 
 export const template = `<div class="settings-inner-card">
     <div class="settings-back-card">
@@ -49,6 +49,21 @@ export const template = `<div class="settings-inner-card">
             </span>
           </label>
         </div>
+      </div>
+    </div>
+
+    <div class="settings-group-card" id="advWallpaperLiveCard">
+      <h3 class="settings-group-title" data-i18n="liveWallpaperTitle">Live wallpaper</h3>
+
+      <div class="md3-checkbox-group" style="margin-top: 1rem;">
+        <label class="md3-checkbox-label">
+          <input type="checkbox" id="advWallpaperBatteryPause" class="md3-checkbox-input" />
+          <span class="md3-checkbox-box">
+            <svg class="checkbox-inactive" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor"><use href="#icon-checkbox-off" /></svg>
+            <svg class="checkbox-active" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor"><use href="#icon-checkbox-on" /></svg>
+          </span>
+          <span class="checkbox-text" data-i18n="pauseOnLowBatteryLabel">Pause on low battery</span>
+        </label>
       </div>
     </div>
 
@@ -107,6 +122,8 @@ export const template = `<div class="settings-inner-card">
 export function init(container: HTMLElement): void {
   const wallpaperOverlaySlider = container.querySelector<HTMLInputElement>('#advWallpaperOverlaySlider');
   const wallpaperOverlayInverted = container.querySelector<HTMLInputElement>('#advWallpaperOverlayInverted');
+  const wallpaperBatteryPause = container.querySelector<HTMLInputElement>('#advWallpaperBatteryPause');
+  const wallpaperLiveCard = container.querySelector<HTMLElement>('#advWallpaperLiveCard');
   const wallpaperIntervalSelect = container.querySelector<HTMLButtonElement>('#advWallpaperIntervalSelect');
   const wallpaperCountrySelect = container.querySelector<HTMLButtonElement>('#advWallpaperCountrySelect');
 
@@ -132,6 +149,15 @@ export function init(container: HTMLElement): void {
     wallpaperOverlayInverted.addEventListener('change', (e) => {
       const target = e.target as HTMLInputElement;
       globalState.current.wallpaperOverlayInverted = target.checked;
+    });
+  }
+
+  if (wallpaperBatteryPause) {
+    wallpaperBatteryPause.checked = Boolean(globalState.current.wallpaperPauseOnLowBattery);
+    wallpaperBatteryPause.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      globalState.current.wallpaperPauseOnLowBattery = target.checked;
+      setBatteryAutoPauseEnabled(target.checked);
     });
   }
 
@@ -209,6 +235,15 @@ export function init(container: HTMLElement): void {
       const isDark = isDarkModeActive();
       wallpaperOverlayInverted.disabled = isDark;
       wallpaperOverlayInverted.checked = isDark ? false : state.wallpaperOverlayInverted;
+    }
+
+    const isVideoActive = state.wallpaperEnabled && (state.wallpaperIsVideo || state.wallpaperProvider === 'pixabay');
+    if (wallpaperLiveCard) {
+      wallpaperLiveCard.style.display = isVideoActive ? '' : 'none';
+    }
+    if (wallpaperBatteryPause) {
+      wallpaperBatteryPause.disabled = !isVideoActive;
+      wallpaperBatteryPause.checked = Boolean(state.wallpaperPauseOnLowBattery);
     }
 
     if (wallpaperIntervalSelect) {

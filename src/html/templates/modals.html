@@ -1,3 +1,48 @@
+<template id="tpl-wallpaper-edit-modal">
+  <div id="wallpaperEditModal" class="md3-dialog-overlay">
+    <div class="md3-dialog wallpaper-edit-dialog">
+      <h2 class="md3-dialog-title" data-i18n="editWallpaperLabel">Wallpaper</h2>
+      <div class="md3-dialog-content">
+        <div class="md3-wallpaper-dropzone" id="wallpaperDropzone">
+          <input type="file" id="wallpaperEditFileInput" accept="image/png, image/jpeg, image/webp, video/mp4, video/webm" style="display: none" />
+
+          <div class="dropzone-empty" id="wallpaperDropzoneEmpty">
+            <svg class="dropzone-icon" xmlns="http://www.w3.org/2000/svg" height="40" viewBox="0 0 24 24" width="40" fill="currentColor">
+              <use href="#icon-add-photo" />
+            </svg>
+            <span class="dropzone-text">
+              <span data-i18n="wallpaperDragText">Drag an image or video here or</span>
+              <span class="dropzone-upload-link" data-i18n="wallpaperUploadLink">upload a file</span>
+            </span>
+          </div>
+
+          <div class="dropzone-preview hidden" id="wallpaperDropzonePreview">
+            <img id="wallpaperPreviewThumb" class="dropzone-thumb" alt="Wallpaper preview" />
+            <video id="wallpaperPreviewVideo" class="dropzone-thumb hidden" muted playsinline preload="metadata"></video>
+            <div class="dropzone-actions">
+              <button type="button" id="editWallpaperThumbBtn" class="dropzone-action-btn" aria-label="Change wallpaper">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="currentColor">
+                  <use href="#icon-edit" />
+                </svg>
+              </button>
+              <button type="button" id="deleteWallpaperThumbBtn" class="dropzone-action-btn delete-btn" aria-label="Remove wallpaper">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="currentColor">
+                  <use href="#icon-delete" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md3-dialog-actions">
+        <button type="button" id="closeWallpaperEditModalBtn" class="md3-text-btn" data-i18n="btnCancel">Cancel</button>
+        <button type="button" id="saveWallpaperEditModalBtn" class="md3-filled-btn" data-i18n="btnSave">Save</button>
+      </div>
+    </div>
+  </div>
+</template>
+
 <template id="tpl-warning-modal">
   <div id="warningModal" class="md3-dialog-overlay">
     <div class="md3-dialog">

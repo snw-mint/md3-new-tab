@@ -530,7 +530,34 @@
     "message": "提供者"
   },
   "wallpaperUploadOption": {
-    "message": "上传图像"
+    "message": "上传文件"
+  },
+  "editWallpaperLabel": {
+    "message": "管理壁纸"
+  },
+  "wallpaperDragText": {
+    "message": "将图片或视频拖到此处或"
+  },
+  "wallpaperUploadLink": {
+    "message": "上传文件"
+  },
+  "liveWallpaperTitle": {
+    "message": "动态壁纸"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "低电量时暂停"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "播放壁纸"
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "暂停壁纸"
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "存储错误"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "无法将壁纸保存到 IndexedDB。您的浏览器存储空间可能已满或受限。"
   },
   "wallpaperOverlayTitle": {
     "message": "壁纸遮罩"

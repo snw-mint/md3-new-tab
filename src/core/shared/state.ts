@@ -44,6 +44,8 @@ class ReactiveState {
       wallpaperEnabled: false,
       wallpaperProvider: 'upload',
       wallpaperImage: '',
+      wallpaperIsVideo: false,
+      wallpaperPauseOnLowBattery: false,
       colorFromWallpaper: false,
       wallpaperColor: '',
       wallpaperOverlay: 0.3,

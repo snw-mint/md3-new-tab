@@ -530,7 +530,34 @@
     "message": "Provedor"
   },
   "wallpaperUploadOption": {
-    "message": "Enviar Imagem"
+    "message": "Enviar arquivo"
+  },
+  "editWallpaperLabel": {
+    "message": "Gerenciar papel de parede"
+  },
+  "wallpaperDragText": {
+    "message": "Arraste uma imagem ou vídeo aqui ou"
+  },
+  "wallpaperUploadLink": {
+    "message": "envie um arquivo"
+  },
+  "liveWallpaperTitle": {
+    "message": "Papel de parede animado"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pausar com bateria fraca"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Reproduzir papel de parede"
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Pausar papel de parede"
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Erro de armazenamento"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Não foi possível salvar o papel de parede no IndexedDB. O armazenamento do navegador pode estar cheio ou restrito."
   },
   "wallpaperOverlayTitle": {
     "message": "Escurecimento do papel de parede"

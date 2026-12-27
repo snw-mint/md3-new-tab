@@ -130,38 +130,40 @@
 
       var provider = settings.wallpaperProvider || 'upload';
       if (provider === 'upload' && settings.wallpaperImage) {
-        window.__earlyWallpaperPromise = new Promise(function (resolve) {
-          try {
-            var req = indexedDB.open('MD3NewTabDB', 1);
-            req.onerror = function () {
-              resolve(null);
-            };
-            req.onsuccess = function (e) {
-              var db = e.target.result;
-              if (!db.objectStoreNames.contains('wallpapers')) {
-                resolve(null);
-                return;
-              }
-              var tx = db.transaction(['wallpapers'], 'readonly');
-              var store = tx.objectStore('wallpapers');
-              var getReq = store.get('custom_wallpaper');
-              getReq.onerror = function () {
+        if (!settings.wallpaperIsVideo) {
+          window.__earlyWallpaperPromise = new Promise(function (resolve) {
+            try {
+              var req = indexedDB.open('MD3NewTabDB', 1);
+              req.onerror = function () {
                 resolve(null);
               };
-              getReq.onsuccess = function () {
-                var blob = getReq.result;
-                if (blob) {
-                  applyEarlyWallpaper(URL.createObjectURL(blob)).then(resolve);
-                } else {
+              req.onsuccess = function (e) {
+                var db = e.target.result;
+                if (!db.objectStoreNames.contains('wallpapers')) {
                   resolve(null);
+                  return;
                 }
+                var tx = db.transaction(['wallpapers'], 'readonly');
+                var store = tx.objectStore('wallpapers');
+                var getReq = store.get('custom_wallpaper');
+                getReq.onerror = function () {
+                  resolve(null);
+                };
+                getReq.onsuccess = function () {
+                  var blob = getReq.result;
+                  if (blob && !(blob.type && blob.type.indexOf('video/') === 0)) {
+                    applyEarlyWallpaper(URL.createObjectURL(blob)).then(resolve);
+                  } else {
+                    resolve(null);
+                  }
+                };
               };
-            };
-          } catch (err) {
-            resolve(null);
-          }
-        });
-      } else if (provider !== 'upload') {
+            } catch (err) {
+              resolve(null);
+            }
+          });
+        }
+      } else if (provider !== 'upload' && provider !== 'pixabay') {
         try {
           var queue = JSON.parse(localStorage.getItem('wallpaper_cache_' + provider) || 'null');
           var today = new Date().toISOString().slice(0, 10);

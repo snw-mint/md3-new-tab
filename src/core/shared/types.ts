@@ -32,8 +32,10 @@ export interface AppSettings {
   launcherEnabled: boolean;
   launcherProvider: 'google' | 'microsoft' | 'proton';
   wallpaperEnabled: boolean;
-  wallpaperProvider: 'upload' | 'pexels' | 'media_commons' | 'bing';
+  wallpaperProvider: WallpaperProvider;
   wallpaperImage: string;
+  wallpaperIsVideo: boolean;
+  wallpaperPauseOnLowBattery: boolean;
   colorFromWallpaper: boolean;
   wallpaperColor: string;
   wallpaperOverlay: number;
@@ -45,7 +47,7 @@ export interface AppSettings {
   hideGoogleShortcuts: boolean;
 }
 
-export type WallpaperProvider = 'upload' | 'pexels' | 'media_commons' | 'bing';
+export type WallpaperProvider = 'upload' | 'pexels' | 'pixabay' | 'media_commons' | 'bing';
 
 export type ShortcutShape =
   | 'circle'
@@ -62,6 +64,7 @@ export interface WallpaperCacheItem {
   creditUrl?: string;
   creditHtml?: string;
   dominantColor?: string;
+  isVideo?: boolean;
 }
 
 export interface WallpaperCacheQueue {

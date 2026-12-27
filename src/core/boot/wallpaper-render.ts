@@ -1,12 +1,269 @@
 import { WallpaperProvider, WallpaperCacheQueue } from '../shared/types';
 import { globalState, getWallpaperCache } from '../shared/state';
+import { t } from '../shared/i18n';
 
 export const WALLPAPER_DB_NAME = 'MD3NewTabDB';
 const WALLPAPER_DB_VERSION = 1;
 export const WALLPAPER_STORE_NAME = 'wallpapers';
+const WALLPAPER_PAUSED_KEY = 'ent_wallpaper_video_paused';
+const LOW_BATTERY_THRESHOLD = 0.3;
+
+interface BatteryStatusManager extends EventTarget {
+  charging: boolean;
+  level: number;
+}
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 let currentWallpaperObjectUrl: string | null = null;
+let videoVisibilityBound = false;
+let i18nControlBound = false;
+let batteryMonitorPromise: Promise<void> | null = null;
+let batteryLowActive = false;
+let batteryOverrideInSession = false;
+
+export function isVideoBlob(blob: Blob | null): boolean {
+  return Boolean(blob && blob.type.startsWith('video/'));
+}
+
+function isUserVideoPaused(): boolean {
+  return localStorage.getItem(WALLPAPER_PAUSED_KEY) === 'true';
+}
+
+function isBatteryAutoPauseEnabled(): boolean {
+  return Boolean(globalState.current.wallpaperPauseOnLowBattery);
+}
+
+function isBatteryPauseActive(): boolean {
+  return isBatteryAutoPauseEnabled() && batteryLowActive && !batteryOverrideInSession;
+}
+
+function isPlaybackEffectivelyPaused(): boolean {
+  return isUserVideoPaused() || isBatteryPauseActive();
+}
+
+function shouldPauseVideo(): boolean {
+  return document.hidden || isPlaybackEffectivelyPaused();
+}
+
+export function updateVideoPlaybackControl(): void {
+  const button = document.getElementById('wallpaperPlaybackControl') as HTMLButtonElement | null;
+  if (!button) return;
+
+  const paused = isPlaybackEffectivelyPaused();
+  const labelText = paused
+    ? t('playLiveWallpaperLabel', 'Play wallpaper')
+    : t('pauseLiveWallpaperLabel', 'Pause wallpaper');
+
+  button.setAttribute('aria-label', labelText);
+  button.setAttribute('data-paused', String(paused));
+
+  const useEl = button.querySelector('use');
+  if (useEl) {
+    useEl.setAttribute('href', paused ? '#icon-play' : '#icon-pause');
+  }
+
+  const labelEl = button.querySelector('.wallpaper-playback-label');
+  if (labelEl) {
+    labelEl.textContent = labelText;
+  }
+}
+
+function removeVideoPlaybackControl(): void {
+  document.getElementById('wallpaperPlaybackControl')?.remove();
+}
+
+function ensureVideoPlaybackControl(): void {
+  let button = document.getElementById('wallpaperPlaybackControl') as HTMLButtonElement | null;
+  if (!button) {
+    button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'wallpaperPlaybackControl';
+    button.className = 'wallpaper-playback-control';
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const useEl = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    useEl.setAttribute('href', '#icon-pause');
+    svg.appendChild(useEl);
+
+    const label = document.createElement('span');
+    label.className = 'wallpaper-playback-label';
+
+    button.appendChild(svg);
+    button.appendChild(label);
+
+    button.addEventListener('click', () => {
+      if (isPlaybackEffectivelyPaused()) {
+        localStorage.setItem(WALLPAPER_PAUSED_KEY, 'false');
+        if (batteryLowActive) {
+          batteryOverrideInSession = true;
+        }
+      } else {
+        localStorage.setItem(WALLPAPER_PAUSED_KEY, 'true');
+      }
+      syncVideoPlaybackState();
+    });
+
+    document.body.appendChild(button);
+  }
+
+  if (!i18nControlBound) {
+    i18nControlBound = true;
+    document.addEventListener('i18nReady', updateVideoPlaybackControl);
+  }
+
+  updateVideoPlaybackControl();
+}
+
+function initBatteryMonitor(): Promise<void> {
+  if (batteryMonitorPromise) return batteryMonitorPromise;
+  const getBattery = (navigator as Navigator & { getBattery?: () => Promise<BatteryStatusManager> }).getBattery;
+  if (typeof getBattery !== 'function') {
+    batteryMonitorPromise = Promise.resolve();
+    return batteryMonitorPromise;
+  }
+
+  batteryMonitorPromise = getBattery
+    .call(navigator)
+    .then((battery) => {
+      const syncBatteryState = () => {
+        batteryLowActive = battery.level <= LOW_BATTERY_THRESHOLD && !battery.charging;
+        if (!batteryLowActive) {
+          batteryOverrideInSession = false;
+        }
+        syncVideoPlaybackState();
+      };
+
+      syncBatteryState();
+      battery.addEventListener('levelchange', syncBatteryState);
+      battery.addEventListener('chargingchange', syncBatteryState);
+    })
+    .catch(() => {});
+
+  return batteryMonitorPromise;
+}
+
+export function syncVideoPlaybackState(): void {
+  const video = document.getElementById('wallpaperVideo') as HTMLVideoElement | null;
+  if (!video) return;
+
+  if (shouldPauseVideo()) {
+    video.pause();
+  } else {
+    video.play().catch(() => {});
+  }
+  if (!i18nControlBound) {
+    i18nControlBound = true;
+    document.addEventListener('i18nReady', updateVideoPlaybackControl);
+  }
+
+  updateVideoPlaybackControl();
+}
+
+export function setBatteryAutoPauseEnabled(enabled: boolean): void {
+  batteryOverrideInSession = false;
+  if (enabled) {
+    initBatteryMonitor().then(() => {
+      syncVideoPlaybackState();
+    });
+  } else {
+    syncVideoPlaybackState();
+  }
+}
+
+export function syncWallpaperVideoState(isVideo: boolean): void {
+  const activeVideo = globalState.current.wallpaperEnabled && isVideo;
+  if (globalState.current.wallpaperIsVideo !== activeVideo) {
+    globalState.current.wallpaperIsVideo = activeVideo;
+  }
+  if (activeVideo && globalState.current.colorFromWallpaper) {
+    globalState.current.colorFromWallpaper = false;
+  }
+}
+
+export function removeVideoWallpaper(): void {
+  const existing = document.getElementById('wallpaperVideo') as HTMLVideoElement | null;
+  if (existing) {
+    existing.pause();
+    existing.removeAttribute('src');
+    existing.load();
+    existing.remove();
+  }
+  removeVideoPlaybackControl();
+  document.body?.removeAttribute('data-wallpaper-video');
+}
+
+function bindVideoVisibility(): void {
+  if (videoVisibilityBound) return;
+  videoVisibilityBound = true;
+  document.addEventListener('visibilitychange', () => {
+    syncVideoPlaybackState();
+  });
+}
+
+export function applyVideoWallpaper(
+  url: string,
+  overlay: number,
+  provider: WallpaperProvider,
+  inverted: boolean = false,
+): void {
+  const wallpaperLayer = document.getElementById('wallpaperLayer');
+  if (wallpaperLayer) {
+    wallpaperLayer.style.backgroundImage = 'none';
+  }
+
+  let video = document.getElementById('wallpaperVideo') as HTMLVideoElement | null;
+  if (!video) {
+    video = document.createElement('video');
+    video.id = 'wallpaperVideo';
+    video.className = 'wallpaper-video-layer';
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    if (wallpaperLayer) {
+      wallpaperLayer.insertAdjacentElement('beforebegin', video);
+    } else {
+      document.body.prepend(video);
+    }
+  }
+
+  video.autoplay = !shouldPauseVideo();
+
+  const revealVideo = () => {
+    requestAnimationFrame(() => {
+      video.classList.add('visible');
+    });
+  };
+
+  if (video.src !== url) {
+    video.classList.remove('visible');
+    video.addEventListener('loadeddata', revealVideo, { once: true });
+    video.src = url;
+    setTrackedWallpaperObjectUrl(url);
+  } else if (video.readyState >= 2) {
+    revealVideo();
+  }
+
+  bindVideoVisibility();
+  ensureVideoPlaybackControl();
+  document.body.classList.add('has-wallpaper');
+  document.body.setAttribute('data-wallpaper-video', 'true');
+  updateOverlay(overlay, true, inverted);
+  syncWallpaperVideoState(true);
+
+  if (isBatteryAutoPauseEnabled()) {
+    initBatteryMonitor();
+  }
+  syncVideoPlaybackState();
+
+  if (provider !== 'upload') {
+    showCredits(provider);
+  } else {
+    hideCredits();
+  }
+}
 
 export function setTrackedWallpaperObjectUrl(nextUrl: string | null): void {
   if (currentWallpaperObjectUrl && currentWallpaperObjectUrl !== nextUrl) {
@@ -284,6 +541,7 @@ export function showCredits(provider: WallpaperProvider): void {
 }
 
 export function clearWallpaper(): void {
+  removeVideoWallpaper();
   setTrackedWallpaperObjectUrl(null);
   const wallpaperLayer = document.getElementById('wallpaperLayer');
   if (wallpaperLayer) {
@@ -291,6 +549,7 @@ export function clearWallpaper(): void {
   }
   document.body.classList.remove('has-wallpaper');
   updateOverlay(0, false, false);
+  syncWallpaperVideoState(false);
   hideCredits();
 }
 
@@ -310,6 +569,7 @@ export async function bootWallpaper(
 
   let url = '';
   let appliedEarly = false;
+  let isVideo = provider === 'pixabay';
 
   const earlyPromise = (window as any).__earlyWallpaperPromise as Promise<{ url: string } | null> | undefined;
   if (earlyPromise) {
@@ -329,8 +589,11 @@ export async function bootWallpaper(
       if (image) {
         const blob = await getWallpaperFromDB('custom_wallpaper');
         if (blob) {
+          isVideo = isVideoBlob(blob);
           url = URL.createObjectURL(blob);
-          setTrackedWallpaperObjectUrl(url);
+          if (!isVideo) {
+            setTrackedWallpaperObjectUrl(url);
+          }
         }
       }
     } else {
@@ -340,13 +603,29 @@ export async function bootWallpaper(
         const today = new Date().toISOString().slice(0, 10);
         if (queue && queue.date === today && Array.isArray(queue.items) && queue.currentIndex >= 0) {
           const item = queue.items[queue.currentIndex];
-          if (item && item.url) url = item.url;
+          if (item && item.url) {
+            if (provider === 'pixabay' || item.isVideo) {
+              isVideo = true;
+              const cachedBlob = await getWallpaperFromDB('pixabay_daily_video');
+              url = cachedBlob ? URL.createObjectURL(cachedBlob) : item.url;
+            } else {
+              url = item.url;
+            }
+          }
         }
       } catch {}
     }
   }
 
   if (url) {
+    if (isVideo) {
+      applyVideoWallpaper(url, overlay, provider, inverted);
+      return;
+    }
+
+    removeVideoWallpaper();
+    syncWallpaperVideoState(false);
+
     if (!appliedEarly) {
       const wallpaperLayer = document.getElementById('wallpaperLayer');
       if (wallpaperLayer) {
@@ -362,8 +641,6 @@ export async function bootWallpaper(
     } else {
       hideCredits();
     }
-  } else if (provider === 'upload' && !image) {
-    clearWallpaper();
   } else if (provider === 'upload') {
     clearWallpaper();
   }

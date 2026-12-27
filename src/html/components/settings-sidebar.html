@@ -172,8 +172,9 @@
                 aria-label="Provider" value="upload">
                 <span class="md3-select-value" data-i18n="wallpaperUploadOption">Upload Image</span>
                 <template class="md3-select-options">
-                  <div data-value="upload" data-i18n="wallpaperUploadOption">Upload Image</div>
+                  <div data-value="upload" data-i18n="wallpaperUploadOption">Upload</div>
                   <div data-value="pexels">Pexels</div>
+                  <div data-value="pixabay">Pixabay (Live)</div>
                   <div data-value="media_commons">Wikimedia Commons</div>
                   <div data-value="bing">Bing</div>
                 </template>
@@ -187,16 +188,11 @@
             </div>
 
             <div class="wallpaper-upload-wrapper" id="wallpaperUploadWrapper">
-              <input type="file" id="wallpaperFileInput" accept="image/*" style="display: none" />
-              <button type="button" id="wallpaperUploadBtn" class="wallpaper-btn" aria-label="Set Wallpaper">
-                <svg id="wallpaperAddIcon" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"
-                  fill="currentColor">
+              <button type="button" id="wallpaperUploadBtn" class="wallpaper-btn" aria-label="Manage Wallpaper">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="currentColor">
                   <use href="#icon-add-photo" />
                 </svg>
-                <svg id="wallpaperRemoveIcon" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24"
-                  width="24" fill="currentColor" style="display: none">
-                  <use href="#icon-close" />
-                </svg>
+                <span data-i18n="editWallpaperLabel">Wallpaper</span>
               </button>
             </div>
 

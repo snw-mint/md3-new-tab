@@ -39,6 +39,8 @@
     "https://commons.wikimedia.org/*",
     "https://upload.wikimedia.org/*",
     "https://pexels.snw-mint.workers.dev/*",
+    "https://pixabay.snw-mint.workers.dev/*",
+    "https://cdn.pixabay.com/*",
     "https://geocoding-api.open-meteo.com/*",
     "https://api.open-meteo.com/*",
     "https://duckduckgo.com/*"

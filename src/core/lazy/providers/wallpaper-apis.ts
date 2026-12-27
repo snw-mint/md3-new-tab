@@ -15,7 +15,7 @@ import { fetchRandomWikimedia } from './wallpaper-refresh';
 export async function fetchDailyWallpaper(
   source: WallpaperProvider,
   random = false,
-): Promise<{ url: string; credit?: string; creditUrl?: string; creditHtml?: string } | null> {
+): Promise<{ url: string; credit?: string; creditUrl?: string; creditHtml?: string; isVideo?: boolean } | null> {
   const origins = HOST_PERMISSIONS[source];
   if (origins) {
     const hasPerm = await checkPermission(origins);
@@ -123,6 +123,40 @@ export async function fetchDailyWallpaper(
         }
         creditText = `Pexels: ${photographer}`;
         creditUrl = photo?.url || 'https://pexels.com/';
+      }
+    } else if (source === 'pixabay') {
+      const url = `https://pixabay.snw-mint.workers.dev/videos/random?_cb=${Date.now()}`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`Pixabay Worker Error: ${res.status}`);
+      }
+      const data = await res.json();
+      const videoUrl = data?.videoUrl || data?.videos?.large?.url || data?.videos?.medium?.url || '';
+
+      if (videoUrl) {
+        const authorName = data?.user || 'Creator';
+        const pageUrl = data?.pageURL || 'https://pixabay.com/';
+
+        creditHtml = `Video by <a href="${pageUrl}" target="_blank" rel="noopener noreferrer" class="wallpaper-credit-link">${authorName}</a> on <a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer" class="wallpaper-credit-link">Pixabay</a>`;
+        creditText = `Video by ${authorName} on Pixabay`;
+        creditUrl = pageUrl;
+
+        try {
+          const videoRes = await fetch(videoUrl);
+          if (videoRes.ok) {
+            const videoBlob = await videoRes.blob();
+            const { saveWallpaperToDB } = await import('../wallpaper-storage');
+            await saveWallpaperToDB(videoBlob, 'pixabay_daily_video');
+          }
+        } catch {}
+
+        return {
+          url: videoUrl,
+          credit: creditText,
+          creditUrl,
+          creditHtml,
+          isVideo: true,
+        };
       }
     }
 

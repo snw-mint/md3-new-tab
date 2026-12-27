@@ -108,7 +108,11 @@ export function init(container: HTMLElement): void {
 
   const syncState = () => {
     const state = globalState.current;
-    const canEnable = state.wallpaperEnabled && (state.wallpaperProvider !== 'upload' || !!state.wallpaperImage);
+    const isVideo = state.wallpaperIsVideo || state.wallpaperProvider === 'pixabay';
+    const canEnable =
+      state.wallpaperEnabled &&
+      !isVideo &&
+      (state.wallpaperProvider !== 'upload' || !!state.wallpaperImage);
     toggle.disabled = !canEnable;
     toggle.checked = canEnable ? state.colorFromWallpaper : false;
     group.classList.toggle('disabled', !canEnable);

@@ -16,6 +16,10 @@ import {
   hideCredits,
   getWallpaperFromDB,
   setTrackedWallpaperObjectUrl,
+  isVideoBlob,
+  applyVideoWallpaper,
+  removeVideoWallpaper,
+  syncWallpaperVideoState,
 } from '../boot/wallpaper-render';
 import { fetchDailyWallpaper } from './providers/wallpaper-apis';
 import {
@@ -168,9 +172,12 @@ export class WallpaperEngine {
         if (img === 'idb') {
           const blob = await getWallpaperFromDB('custom_wallpaper');
           if (blob) {
+            const isVideo = isVideoBlob(blob);
             const blobUrl = URL.createObjectURL(blob);
-            setTrackedWallpaperObjectUrl(blobUrl);
-            targetItem = { url: blobUrl };
+            if (!isVideo) {
+              setTrackedWallpaperObjectUrl(blobUrl);
+            }
+            targetItem = { url: blobUrl, isVideo };
           }
         } else if (img) {
           targetItem = { url: img };
@@ -186,6 +193,7 @@ export class WallpaperEngine {
               bing: 'Bing',
               media_commons: 'Media Commons',
               pexels: 'Pexels',
+              pixabay: 'Pixabay',
             };
             const sourceName = providerNames[config.provider] || config.provider;
             let msg = t('fetchingImagePlaceholder', `Fetching ${sourceName} image...`);
@@ -229,17 +237,46 @@ export class WallpaperEngine {
     }
   }
 
-  private static applyWallpaper(
+  private static async applyWallpaper(
     item: WallpaperCacheItem,
     config: WallpaperConfig,
     pushToQueue = true,
-  ): void {
+  ): Promise<void> {
+    if (item.isVideo || config.provider === 'pixabay') {
+      hideSnackbar();
+      const overlay = config.overlay ?? globalState.current.wallpaperOverlay;
+      const inverted = config.inverted ?? globalState.current.wallpaperOverlayInverted;
+
+      if (config.provider !== 'upload' && pushToQueue) {
+        const today = new Date().toISOString().slice(0, 10);
+        WallpaperEngine._saveQueue(config.provider, {
+          date: today,
+          items: [{ ...item, isVideo: true }],
+          currentIndex: 0,
+        });
+      }
+
+      let videoSrc = item.url;
+      if (config.provider === 'pixabay') {
+        const cachedBlob = await getWallpaperFromDB('pixabay_daily_video');
+        if (cachedBlob) {
+          videoSrc = URL.createObjectURL(cachedBlob);
+        }
+      }
+
+      WallpaperEngine._lastConfig = config;
+      applyVideoWallpaper(videoSrc, overlay, config.provider, inverted);
+      return;
+    }
+
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.src = item.url;
 
     img.onload = () => {
       hideSnackbar();
+      removeVideoWallpaper();
+      syncWallpaperVideoState(false);
       const wallpaperLayer = document.getElementById('wallpaperLayer');
       if (wallpaperLayer) {
         wallpaperLayer.style.backgroundImage = `url('${item.url}')`;
@@ -300,6 +337,7 @@ export class WallpaperEngine {
       const providerNames: Record<string, string> = {
         media_commons: 'Media Commons',
         pexels: 'Pexels',
+        pixabay: 'Pixabay',
       };
       const sourceName = providerNames[config.provider] || config.provider;
       let msg = t('fetchingImagePlaceholder', `Fetching ${sourceName} image...`);

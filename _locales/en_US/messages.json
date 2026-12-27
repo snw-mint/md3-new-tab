@@ -530,7 +530,34 @@
     "message": "Provider"
   },
   "wallpaperUploadOption": {
-    "message": "Upload Image"
+    "message": "Upload"
+  },
+  "editWallpaperLabel": {
+    "message": "Manage wallpaper"
+  },
+  "wallpaperDragText": {
+    "message": "Drag an image or video here or"
+  },
+  "wallpaperUploadLink": {
+    "message": "upload a file"
+  },
+  "liveWallpaperTitle": {
+    "message": "Live wallpaper"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pause on low battery"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Play wallpaper"
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Pause wallpaper"
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Storage Error"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Failed to save the wallpaper in IndexedDB. Your browser storage might be full or restricted."
   },
   "wallpaperOverlayTitle": {
     "message": "Wallpaper overlay"

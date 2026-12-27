@@ -28,15 +28,6 @@ export const DOM = {
     get wallpaperUploadBtn(): HTMLButtonElement | null {
       return document.getElementById('wallpaperUploadBtn') as HTMLButtonElement | null;
     },
-    get wallpaperFileInput(): HTMLInputElement | null {
-      return document.getElementById('wallpaperFileInput') as HTMLInputElement | null;
-    },
-    get wallpaperAddIcon(): HTMLElement | null {
-      return document.getElementById('wallpaperAddIcon');
-    },
-    get wallpaperRemoveIcon(): HTMLElement | null {
-      return document.getElementById('wallpaperRemoveIcon');
-    },
     get wallpaperLayer(): HTMLElement | null {
       return document.getElementById('wallpaperLayer');
     },

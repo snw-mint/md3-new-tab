@@ -5,6 +5,7 @@ export const HOST_PERMISSIONS: Record<string, string[]> = {
   weather: ['https://geocoding-api.open-meteo.com/*', 'https://api.open-meteo.com/*'],
   suggestions: ['https://duckduckgo.com/*'],
   pexels: ['https://pexels.snw-mint.workers.dev/*'],
+  pixabay: ['https://pixabay.snw-mint.workers.dev/*', 'https://cdn.pixabay.com/*'],
   media_commons: ['https://commons.wikimedia.org/*', 'https://upload.wikimedia.org/*'],
   bing: ['https://peapix.com/*', 'https://img.peapix.com/*'],
 };
@@ -13,6 +14,10 @@ export const WALLPAPER_PROVIDER_CONFIGS: Record<string, { origins: string[]; nam
   pexels: {
     origins: HOST_PERMISSIONS.pexels,
     name: 'Pexels API',
+  },
+  pixabay: {
+    origins: HOST_PERMISSIONS.pixabay,
+    name: 'Pixabay API',
   },
   media_commons: {
     origins: HOST_PERMISSIONS.media_commons,

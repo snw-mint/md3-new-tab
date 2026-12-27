@@ -156,7 +156,7 @@ export function bindGlobalEvents(onShortcutsReady: (container: HTMLElement) => v
 
     wallpaperProviderSelect.addEventListener('change', async (e) => {
       const target = e.target as HTMLSelectElement;
-      const selectedProvider = target.value as 'upload' | 'pexels' | 'media_commons' | 'bing';
+      const selectedProvider = target.value as 'upload' | 'pexels' | 'pixabay' | 'media_commons' | 'bing';
       const prevProvider = globalState.current.wallpaperProvider || 'upload';
       const config = WALLPAPER_PROVIDER_CONFIGS[selectedProvider];
 
